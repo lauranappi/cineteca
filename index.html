@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La mia Cineteca</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0d0d;--surface:#161616;--surface2:#1e1e1e;--border:rgba(255,255,255,0.07);--gold:#c8a96e;--gold-dim:rgba(200,169,110,0.15);--text:#f0ede8;--muted:#888;--unseen:#444;--red:#c86e6e;--red-dim:rgba(200,110,110,0.15)}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+.header{padding:1.5rem 1.5rem 0.8rem;border-bottom:1px solid var(--border)}
+.header h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--gold)}
+.header p{font-size:12px;color:var(--muted);margin-top:3px}
+.stats{display:flex;gap:1.5rem;padding:0.8rem 1.5rem;border-bottom:1px solid var(--border);font-size:13px;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.stat strong{color:var(--text);font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%}
+.controls{display:flex;gap:8px;padding:0.8rem 1.5rem;border-bottom:1px solid var(--border);flex-wrap:wrap;align-items:center}
+.search-input{flex:1;min-width:160px;padding:6px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none}
+.search-input:focus{border-color:rgba(200,169,110,0.4)}
+.search-input::placeholder{color:var(--muted)}
+.add-btn{padding:6px 14px;background:var(--gold-dim);border:1px solid var(--gold);border-radius:6px;color:var(--gold);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;white-space:nowrap;transition:background 0.15s}
+.add-btn:hover{background:rgba(200,169,110,0.25)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:0.6rem 1.5rem;border-bottom:1px solid var(--border)}
+.fb{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;white-space:nowrap}
+.fb:hover{border-color:var(--gold);color:var(--gold)}
+.fb.active{background:var(--gold-dim);border-color:var(--gold);color:var(--gold)}
+.list{padding:0.8rem 1.5rem;display:flex;flex-direction:column;gap:8px}
+
+.film-row{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;transition:background 0.15s,border-color 0.15s;position:relative}
+.film-row:hover{background:var(--surface2);border-color:rgba(200,169,110,0.25)}
+.film-row.seen{border-left:3px solid var(--gold)}
+.film-row.hidden-row{display:none}
+.check-circle{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--unseen);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;font-size:13px;cursor:pointer}
+.film-info{flex:1;min-width:0;cursor:pointer}
+.film-title{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.film-meta{font-size:11px;color:var(--muted);margin-top:1px}
+.film-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.genre-tag{font-size:10px;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,0.05);color:var(--muted);white-space:nowrap}
+.num{font-size:11px;color:rgba(200,169,110,0.5);font-weight:500;min-width:24px;text-align:right;flex-shrink:0}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:2rem;display:none}
+.tooltip{position:fixed;background:#1a1a1a;border:1px solid rgba(200,169,110,0.2);border-radius:8px;padding:10px 13px;font-size:12px;color:var(--text);max-width:220px;pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:999;line-height:1.6}
+
+/* Tasto azioni (appare on hover) */
+.row-actions{display:flex;gap:4px;opacity:0;transition:opacity 0.15s;flex-shrink:0}
+.film-row:hover .row-actions{opacity:1}
+.act-btn{width:26px;height:26px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.act-btn:hover{border-color:var(--gold);color:var(--gold)}
+.act-btn.del:hover{border-color:var(--red);color:var(--red)}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;width:340px;max-width:90vw;display:flex;flex-direction:column;gap:12px}
+.modal h2{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold)}
+.modal label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.modal input,.modal select,.modal textarea{padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none}
+.modal input:focus,.modal select:focus,.modal textarea:focus{border-color:rgba(200,169,110,0.4)}
+.modal textarea{resize:vertical;min-height:70px}
+.modal select option{background:var(--surface2)}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.btn-cancel{padding:7px 14px;background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer}
+.btn-cancel:hover{border-color:var(--muted)}
+.btn-save{padding:7px 14px;background:var(--gold-dim);border:1px solid var(--gold);border-radius:6px;color:var(--gold);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer}
+.btn-save:hover{background:rgba(200,169,110,0.25)}
+.btn-del-confirm{padding:7px 14px;background:var(--red-dim);border:1px solid var(--red);border-radius:6px;color:var(--red);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎬 La mia Cineteca</h1>
+  <p>Clicca il cerchio per segnare come visto · Passa il mouse per la descrizione</p>
+</div>
+<div class="stats">
+  <div class="stat"><div class="dot" style="background:var(--gold)"></div>Visti: <strong id="sc">0</strong></div>
+  <div class="stat"><div class="dot" style="background:var(--unseen)"></div>Da vedere: <strong id="uc">0</strong></div>
+  <div class="stat">Totale: <strong id="tc">0</strong></div>
+</div>
+<div class="controls">
+  <input class="search-input" id="search" placeholder="Cerca un film..." oninput="applyFilter()">
+  <button class="add-btn" onclick="openModal()">+ Aggiungi film</button>
+</div>
+<div class="filters" id="filters"></div>
+<div class="list" id="film-list"></div>
+<div class="empty" id="empty">Nessun film trovato</div>
+<div class="tooltip" id="tooltip"></div>
+
+<!-- Modal aggiungi / modifica -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h2 id="modal-title">Aggiungi un film</h2>
+    <label>Titolo *
+      <input id="m-title" type="text" placeholder="es. Titolo del Film">
+    </label>
+    <label>Anno *
+      <input id="m-year" type="number" min="1888" max="2099" placeholder="es. 1999">
+    </label>
+    <label>Regista
+      <input id="m-dir" type="text" placeholder="es. Stanley Kubrick">
+    </label>
+    <label>Genere
+      <select id="m-genre">
+        <option value="Dramma">Dramma</option>
+        <option value="Thriller">Thriller</option>
+        <option value="Commedia">Commedia</option>
+        <option value="Fantascienza">Fantascienza</option>
+        <option value="Avventura">Avventura</option>
+        <option value="Guerra">Guerra</option>
+        <option value="Western">Western</option>
+        <option value="Musical">Musical</option>
+        <option value="Animazione">Animazione</option>
+        <option value="Altro">Altro</option>
+      </select>
+    </label>
+    <label>Descrizione
+      <textarea id="m-desc" placeholder="Una breve nota personale sul film..."></textarea>
+    </label>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Annulla</button>
+      <button class="btn-save" id="modal-save-btn" onclick="saveFilm()">Aggiungi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal conferma elimina -->
+<div class="modal-overlay" id="delete-overlay">
+  <div class="modal">
+    <h2 style="color:var(--red)">Elimina film</h2>
+    <p style="font-size:13px;color:var(--muted);line-height:1.6">Sei sicura di voler eliminare <strong id="delete-film-name" style="color:var(--text)"></strong>?</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeDeleteModal()">Annulla</button>
+      <button class="btn-del-confirm" onclick="confirmDelete()">Elimina</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE_FILMS = [
+  {title:"Il Padrino",year:1972,dir:"Francis Ford Coppola",genre:"Dramma",desc:"L'epopea della famiglia Corleone. Forse il film più perfetto mai girato — potere, famiglia, tradimento."},
+  {title:"Il Padrino - Parte II",year:1974,dir:"Francis Ford Coppola",genre:"Dramma",desc:"Uno dei rarissimi sequel superiori all'originale. Passato e presente si intrecciano magistralmente."},
+  {title:"Psycho",year:1960,dir:"Alfred Hitchcock",genre:"Thriller",desc:"Il maestro del brivido al suo apice. La scena della doccia ha cambiato il cinema per sempre."},
+  {title:"La Finestra sul Cortile",year:1954,dir:"Alfred Hitchcock",genre:"Thriller",desc:"Un fotografo spia i vicini dalla finestra. Tensione millimetrica, puro Hitchcock."},
+  {title:"Vertigo",year:1958,dir:"Alfred Hitchcock",genre:"Thriller",desc:"Il capolavoro più personale e ossessivo di Hitchcock. Identità, desiderio, perdita."},
+  {title:"2001: Odissea nello Spazio",year:1968,dir:"Stanley Kubrick",genre:"Fantascienza",desc:"Un viaggio cosmico sull'evoluzione e l'ignoto. Cinema come esperienza visiva e filosofica pura."},
+  {title:"Arancia Meccanica",year:1971,dir:"Stanley Kubrick",genre:"Dramma",desc:"Distopia violenta e visionaria. Kubrick al massimo della sua provocazione artistica."},
+  {title:"Shining",year:1980,dir:"Stanley Kubrick",genre:"Thriller",desc:"Jack Nicholson in uno dei ruoli più inquietanti della storia. Orrore psicologico totale."},
+  {title:"Barry Lyndon",year:1975,dir:"Stanley Kubrick",genre:"Dramma",desc:"Illuminato a lume di candela, dipinto come un quadro fiammingo. Kubrick più sottovalutato."},
+  {title:"12 Uomini Arrabbiati",year:1957,dir:"Sidney Lumet",genre:"Dramma",desc:"Una giuria, una stanza, un dibattito. Tensione narrativa pura — solo bravura, zero effetti speciali."},
+  {title:"Apocalypse Now",year:1979,dir:"Francis Ford Coppola",genre:"Guerra",desc:"La guerra del Vietnam come discesa nel cuore di tenebra. Visivamente allucinante e indimenticabile."},
+  {title:"A qualcuno piace caldo",year:1959,dir:"Billy Wilder",genre:"Commedia",desc:"La commedia più divertente di sempre secondo molti critici. Marilyn Monroe al suo meglio."},
+  {title:"Viale del tramonto",year:1950,dir:"Billy Wilder",genre:"Dramma",desc:"Hollywood e la decadenza di una diva. Narrato da un cadavere — cinema nero assoluto."},
+  {title:"Schindler's List",year:1993,dir:"Steven Spielberg",genre:"Dramma",desc:"Un industriale che salva migliaia di ebrei. Spielberg firma il suo capolavoro umano e visivo."},
+  {title:"Lawrence d'Arabia",year:1962,dir:"David Lean",genre:"Avventura",desc:"Epopea monumentale nel deserto. Fotografia e regia tra le più grandi nella storia del cinema."},
+  {title:"Blade Runner",year:1982,dir:"Ridley Scott",genre:"Fantascienza",desc:"Noir distopico tra umani e androidi. Ha definito l'estetica cyberpunk per decenni."},
+  {title:"Casablanca",year:1942,dir:"Michael Curtiz",genre:"Dramma",desc:"Amore, guerra e sacrificio. Ogni scena è un'icona del cinema mondiale. Bogart immortale."},
+  {title:"Le ali della libertà",year:1994,dir:"Frank Darabont",genre:"Dramma",desc:"La speranza che sopravvive a tutto. Probabilmente il film più amato di sempre su IMDb."},
+  {title:"Quarto Potere",year:1941,dir:"Orson Welles",genre:"Dramma",desc:"Considerato il più grande film della storia. Un magnate della stampa raccontato dai suoi ricordi."},
+  {title:"Il Silenzio degli Innocenti",year:1991,dir:"Jonathan Demme",genre:"Thriller",desc:"Hannibal Lecter è uno dei villain più terrificanti della storia. Oscar per tutti e 5 i premi principali."},
+  {title:"Forrest Gump",year:1994,dir:"Robert Zemeckis",genre:"Dramma",desc:"Mezzo secolo di storia americana attraverso gli occhi di un uomo semplice. Emozionante e unico."},
+  {title:"Pulp Fiction",year:1994,dir:"Quentin Tarantino",genre:"Thriller",desc:"Tarantino reinventa il cinema con dialoghi, struttura non lineare e personaggi indimenticabili."},
+  {title:"Goodfellas",year:1990,dir:"Martin Scorsese",genre:"Dramma",desc:"La mafia raccontata dall'interno con ritmo fulminante. Scorsese al suo meglio assoluto."},
+  {title:"Taxi Driver",year:1976,dir:"Martin Scorsese",genre:"Dramma",desc:"Un veterano del Vietnam deriva nella follia notturna di New York. De Niro leggendario."},
+  {title:"C'era una volta il West",year:1968,dir:"Sergio Leone",genre:"Western",desc:"Il western definitivo di Leone, con una delle aperture più lente e ipnotiche della storia."},
+  {title:"Il buono, il brutto, il cattivo",year:1966,dir:"Sergio Leone",genre:"Western",desc:"Ennio Morricone + Clint Eastwood + Leone = l'apice assoluto del western all'italiana."},
+  {title:"Metropolis",year:1927,dir:"Fritz Lang",genre:"Fantascienza",desc:"Muto e in bianco e nero, ancora visivamente sconvolgente. La fantascienza nasce qui."},
+  {title:"Nuovo Cinema Paradiso",year:1988,dir:"Giuseppe Tornatore",genre:"Dramma",desc:"Una lettera d'amore al cinema e all'infanzia siciliana. Morricone firma una colonna sonora sublime."},
+  {title:"La Grande Bellezza",year:2013,dir:"Paolo Sorrentino",genre:"Dramma",desc:"Roma, la decadenza, la bellezza perduta. Oscar al miglior film straniero. Visivamente stupefacente."},
+  {title:"8½",year:1963,dir:"Federico Fellini",genre:"Dramma",desc:"Un regista in crisi creativa. Autobiografico e onirico — Fellini inventa un linguaggio nuovo."},
+  {title:"La Dolce Vita",year:1960,dir:"Federico Fellini",genre:"Dramma",desc:"Roma, il jet set, il vuoto esistenziale. Marcello Mastroianni iconico. Fellini al suo massimo."},
+  {title:"Matrix",year:1999,dir:"Wachowski Sisters",genre:"Fantascienza",desc:"Una rivoluzione visiva e concettuale che ha cambiato il cinema d'azione per sempre."},
+  {title:"Eternal Sunshine of the Spotless Mind",year:2004,dir:"Michel Gondry",genre:"Dramma",desc:"L'amore e la memoria. La fantascienza usata per fare poesia pura sul cuore."},
+  {title:"Ladri di Biciclette",year:1948,dir:"Vittorio De Sica",genre:"Dramma",desc:"Neorealismo italiano puro. Un padre e un figlio per le strade di Roma. Straziante."},
+  {title:"Il Pianista",year:2002,dir:"Roman Polanski",genre:"Dramma",desc:"Sopravvivenza durante l'Olocausto. Adrien Brody in una delle migliori performance della storia."},
+  {title:"Mulholland Drive",year:2001,dir:"David Lynch",genre:"Thriller",desc:"Hollywood come labirinto onirico. Lynch al suo più affascinante e indecifrabile."},
+  {title:"No Country for Old Men",year:2007,dir:"Coen Brothers",genre:"Thriller",desc:"Una valigia di soldi, Anton Chigurh. I Coen Brothers firmano un capolavoro di tensione assoluta."},
+  {title:"Sunrise",year:1927,dir:"F.W. Murnau",genre:"Dramma",desc:"Cinema muto al suo apice poetico. Una storia d'amore e redenzione visivamente perfetta."},
+  {title:"Il Grande Dittatore",year:1940,dir:"Charlie Chaplin",genre:"Commedia",desc:"Chaplin prende in giro Hitler con un coraggio straordinario. Il monologo finale è eterno."},
+  {title:"Tempi Moderni",year:1936,dir:"Charlie Chaplin",genre:"Commedia",desc:"L'operaio contro la macchina industriale. Chaplin inventa la critica sociale nel cinema comico."},
+  {title:"Singin' in the Rain",year:1952,dir:"Gene Kelly / Stanley Donen",genre:"Musical",desc:"Il musical più amato di sempre. Gene Kelly sotto la pioggia è un'immagine senza tempo."},
+  {title:"Amadeus",year:1984,dir:"Miloš Forman",genre:"Dramma",desc:"Salieri invidiato da Mozart o da Dio? Un film sulla mediocrità di fronte al genio. Straordinario."},
+  {title:"Chinatown",year:1974,dir:"Roman Polanski",genre:"Thriller",desc:"Noir anni '70 al suo meglio assoluto. Jack Nicholson investigatore in una Los Angeles corrotta."},
+  {title:"Annie Hall",year:1977,dir:"Woody Allen",genre:"Commedia",desc:"La commedia romantica reinventata. Allen parla direttamente alla camera, rompe ogni convenzione."},
+  {title:"Manhattan",year:1979,dir:"Woody Allen",genre:"Commedia",desc:"New York in bianco e nero, Gershwin in sottofondo. Una lettera d'amore alla città."},
+  {title:"Persona",year:1966,dir:"Ingmar Bergman",genre:"Dramma",desc:"Due donne, una fusione di identità. Bergman al suo più enigmatico e radicale."},
+  {title:"Il Settimo Sigillo",year:1957,dir:"Ingmar Bergman",genre:"Dramma",desc:"Un cavaliere gioca a scacchi con la Morte. Bergman affronta la fede e il senso della vita."},
+  {title:"Wild Strawberries",year:1957,dir:"Ingmar Bergman",genre:"Dramma",desc:"Un vecchio professore fa un viaggio in auto e ripercorre la sua vita. Malinconico e bellissimo."},
+  {title:"Network",year:1976,dir:"Sidney Lumet",genre:"Dramma",desc:"Un telegiornalista impazzisce in diretta. Una satira sui media profetica come poche nella storia."},
+  {title:"All About Eve",year:1950,dir:"Joseph L. Mankiewicz",genre:"Dramma",desc:"Una giovane attrice si insinua nella vita di una diva. Dialoghi taglienti come rasoi."},
+  {title:"The Apartment",year:1960,dir:"Billy Wilder",genre:"Commedia",desc:"Un impiegato presta il suo appartamento ai capi per i loro incontri. Wilder perfetto."},
+  {title:"Double Indemnity",year:1944,dir:"Billy Wilder",genre:"Thriller",desc:"Il noir definitivo. Un assicuratore e una donna pianificano il delitto perfetto."},
+  {title:"Witness for the Prosecution",year:1957,dir:"Billy Wilder",genre:"Thriller",desc:"Uno dei thriller più intelligenti mai scritti — finale che non ti aspetti mai."},
+  {title:"On the Waterfront",year:1954,dir:"Elia Kazan",genre:"Dramma",desc:"Marlon Brando nei docks di New York. Un uomo che sceglie tra omertà e coscienza."},
+  {title:"A Streetcar Named Desire",year:1951,dir:"Elia Kazan",genre:"Dramma",desc:"Brando e Vivien Leigh — tensione erotica e psicologica esplosiva. Teatro portato al cinema."},
+  {title:"La Règle du jeu",year:1939,dir:"Jean Renoir",genre:"Commedia",desc:"Una casa di campagna borghese, una caccia, tutti mentono a tutti. Renoir — grande cinema."},
+  {title:"400 Colpi",year:1959,dir:"François Truffaut",genre:"Dramma",desc:"Un ragazzo incompreso fugge dalla famiglia e dalla scuola. La Nouvelle Vague comincia qui."},
+  {title:"Fino all'ultimo respiro",year:1960,dir:"Jean-Luc Godard",genre:"Thriller",desc:"Godard con la macchina a mano per le strade di Parigi. La Nouvelle Vague al suo manifesto."},
+  {title:"Il Disprezzo",year:1963,dir:"Jean-Luc Godard",genre:"Dramma",desc:"Brigitte Bardot, Jack Palance, Fritz Lang — il cinema che parla di sé stesso. Sontuoso."},
+  {title:"Roma Città Aperta",year:1945,dir:"Roberto Rossellini",genre:"Guerra",desc:"Girato durante l'occupazione nazista di Roma. Il neorealismo italiano nasce qui."},
+  {title:"Paisà",year:1946,dir:"Roberto Rossellini",genre:"Guerra",desc:"Sei episodi dell'Italia liberata. Rossellini testimone del suo tempo — potente e crudo."},
+  {title:"La Vita è Bella",year:1997,dir:"Roberto Benigni",genre:"Dramma",desc:"Un padre usa la fantasia per proteggere il figlio nel campo di concentramento. Oscar — tre statuette."},
+  {title:"Il Posto",year:1961,dir:"Ermanno Olmi",genre:"Dramma",desc:"Un ragazzo cerca lavoro a Milano. Neorealismo italiano sobrio e commovente."},
+  {title:"L'Avventura",year:1960,dir:"Michelangelo Antonioni",genre:"Dramma",desc:"Una donna scompare su un'isola e nessuno la cerca davvero. Antonioni inventa il cinema moderno."},
+  {title:"Blow-Up",year:1966,dir:"Michelangelo Antonioni",genre:"Thriller",desc:"Un fotografo crede di aver immortalato un omicidio. La realtà si dissolve nell'immagine."},
+  {title:"Rocco e i suoi fratelli",year:1960,dir:"Luchino Visconti",genre:"Dramma",desc:"Immigrazione dal Sud al Nord. Una famiglia meridionale a Milano — epopea popolare italiana."},
+  {title:"Il Gattopardo",year:1963,dir:"Luchino Visconti",genre:"Dramma",desc:"La Sicilia risorgimentale attraverso gli occhi di un principe. Burt Lancaster magnifico."},
+  {title:"Amarcord",year:1973,dir:"Federico Fellini",genre:"Dramma",desc:"Rimini anni '30, il fascismo, l'infanzia. Fellini ricorda con nostalgia e ironia pungente."},
+  {title:"Il Conformista",year:1970,dir:"Bernardo Bertolucci",genre:"Dramma",desc:"Un uomo diventa fascista per sembrare normale. Vittorio Storaro firma una fotografia indimenticabile."},
+  {title:"Paris, Texas",year:1984,dir:"Wim Wenders",genre:"Dramma",desc:"Un uomo torna dal deserto e cerca di ricostruire la sua vita. Ry Cooder, malinconia americana."},
+  {title:"Wings of Desire",year:1987,dir:"Wim Wenders",genre:"Dramma",desc:"Gli angeli vegliano su Berlino est. Poesia visiva — uno dei film più belli degli anni '80."},
+  {title:"Ladyhawke",year:1985,dir:"Richard Donner",genre:"Avventura",desc:"Fantasy medievale romantico — forse meno noto ma incredibilmente affascinante."},
+  {title:"Come Dio Comanda",year:2008,dir:"Gabriele Salvatores",genre:"Dramma",desc:"Italia contemporanea, un padre e un figlio. Salvatores al suo più maturo e intenso."},
+];
+
+const STORAGE_KEY = 'cineteca_v2';
+
+// Carica tutto dallo storage
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e){}
+  return null;
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      films: userFilms,
+      deleted: deletedKeys,
+      edits: editsMap,
+      seen: [...seenSet]
+    }));
+  } catch(e){}
+}
+
+const state = loadState();
+
+// Film eliminati (set di "title|year" dei film base)
+let deletedKeys = new Set(state?.deleted || []);
+
+// Modifiche ai film base (key -> oggetto parziale con le modifiche)
+let editsMap = state?.edits || {};
+
+// Film aggiunti dall'utente
+let userFilms = state?.userFilms || state?.films || [];
+
+// Pre-segnati al primo avvio
+const DEFAULT_SEEN = [
+  "Il Padrino|1972","Il Padrino - Parte II|1974","Psycho|1960",
+  "La Finestra sul Cortile|1954","Vertigo|1958","2001: Odissea nello Spazio|1968",
+  "Arancia Meccanica|1971","Shining|1980","Barry Lyndon|1975",
+  "12 Uomini Arrabbiati|1957","Apocalypse Now|1979","A qualcuno piace caldo|1959",
+  "Schindler's List|1993","Blade Runner|1982","Casablanca|1942",
+  "Le ali della libertà|1994","Quarto Potere|1941","Il Silenzio degli Innocenti|1991",
+  "Forrest Gump|1994","Pulp Fiction|1994","Goodfellas|1990","Taxi Driver|1976",
+  "Nuovo Cinema Paradiso|1988","Matrix|1999","Annie Hall|1977","La Vita è Bella|1997"
+];
+let seenSet = new Set(state ? (state.seen || []) : DEFAULT_SEEN);
+
+function filmKey(f) { return f.title + '|' + f.year; }
+
+// Costruisce la lista finale applicando eliminazioni e modifiche
+function buildFilms() {
+  const base = BASE_FILMS
+    .filter(f => !deletedKeys.has(filmKey(f)))
+    .map(f => {
+      const edit = editsMap[filmKey(f)];
+      return edit ? {...f, ...edit} : f;
+    });
+  const all = [...base, ...userFilms];
+  // dedup
+  const seen = new Set();
+  return all.filter(f => {
+    const k = filmKey(f);
+    if(seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  }).map((f,i) => ({...f, n: i+1}));
+}
+
+let uniqueFilms = buildFilms();
+let currentFilter = 'all';
+let editingKey = null; // chiave del film in modifica
+let deletingFilm = null;
+
+// ---- STATS ----
+function updateStats() {
+  const s = [...seenSet].filter(k => uniqueFilms.some(f => filmKey(f)===k)).length;
+  const t = uniqueFilms.length;
+  document.getElementById('sc').textContent = s;
+  document.getElementById('uc').textContent = t - s;
+  document.getElementById('tc').textContent = t;
+}
+
+// ---- FILTERS ----
+function buildFilters() {
+  const c = document.getElementById('filters');
+  c.innerHTML = '';
+  const genres = [...new Set(uniqueFilms.map(f=>f.genre))].sort();
+  ['Tutti','Visti','Da vedere',...genres].forEach(g => {
+    const b = document.createElement('button');
+    b.className = 'fb' + (g==='Tutti'?' active':'');
+    b.textContent = g==='Visti'?'✓ Visti':g==='Da vedere'?'◯ Da vedere':g;
+    b.onclick = () => {
+      document.querySelectorAll('.fb').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      currentFilter = g==='Tutti'?'all':g==='Visti'?'seen':g==='Da vedere'?'unseen':g;
+      applyFilter();
+    };
+    c.appendChild(b);
+  });
+}
+
+function applyFilter() {
+  const searchQ = document.getElementById('search').value.toLowerCase();
+  let visible = 0;
+  document.querySelectorAll('.film-row').forEach(row => {
+    const isSeen = seenSet.has(row.dataset.key);
+    let show = true;
+    if(currentFilter==='seen') show = isSeen;
+    else if(currentFilter==='unseen') show = !isSeen;
+    else if(currentFilter!=='all') show = row.dataset.genre===currentFilter;
+    if(searchQ && !row.dataset.title.toLowerCase().includes(searchQ) &&
+       !row.dataset.genre.toLowerCase().includes(searchQ) &&
+       !row.dataset.dir.toLowerCase().includes(searchQ)) show = false;
+    row.classList.toggle('hidden-row', !show);
+    if(show) visible++;
+  });
+  document.getElementById('empty').style.display = visible===0?'block':'none';
+}
+
+// ---- TOGGLE SEEN ----
+function toggleSeen(f, row) {
+  const key = filmKey(f);
+  if(seenSet.has(key)) seenSet.delete(key); else seenSet.add(key);
+  saveState();
+  const isSeen = seenSet.has(key);
+  row.classList.toggle('seen', isSeen);
+  const cc = row.querySelector('.check-circle');
+  cc.style.background = isSeen?'var(--gold-dim)':'';
+  cc.style.borderColor = isSeen?'var(--gold)':'var(--unseen)';
+  cc.textContent = isSeen?'✓':'';
+  row.style.borderLeftWidth = isSeen?'3px':'1px';
+  updateStats();
+  applyFilter();
+}
+
+// ---- TOOLTIP ----
+const tooltip = document.getElementById('tooltip');
+function showTip(e, desc){ tooltip.textContent=desc; tooltip.style.opacity='1'; moveTip(e); }
+function moveTip(e){ tooltip.style.left=Math.min(e.clientX+14,window.innerWidth-235)+'px'; tooltip.style.top=(e.clientY-8)+'px'; }
+function hideTip(){ tooltip.style.opacity='0'; }
+
+// ---- RENDER ----
+function createRow(f) {
+  const key = filmKey(f);
+  const isSeen = seenSet.has(key);
+  const row = document.createElement('div');
+  row.className = 'film-row'+(isSeen?' seen':'');
+  row.dataset.key = key;
+  row.dataset.title = f.title;
+  row.dataset.year = f.year;
+  row.dataset.genre = f.genre;
+  row.dataset.dir = f.dir||'';
+  if(isSeen) row.style.borderLeftWidth='3px';
+  row.innerHTML = `
+    <span class="num">${f.n}</span>
+    <div class="check-circle" style="border-color:${isSeen?'var(--gold)':'var(--unseen)'};background:${isSeen?'var(--gold-dim)':''}">${isSeen?'✓':''}</div>
+    <div class="film-info">
+      <div class="film-title">${f.title}</div>
+      <div class="film-meta">${f.year}${f.dir?' · '+f.dir:''}</div>
+    </div>
+    <div class="film-right">
+      <span class="genre-tag">${f.genre}</span>
+    </div>
+    <div class="row-actions">
+      <button class="act-btn" title="Modifica" onclick="openEditModal(event,'${key}')">✏️</button>
+      <button class="act-btn del" title="Elimina" onclick="openDeleteModal(event,'${key}')">🗑</button>
+    </div>
+  `;
+  row.querySelector('.check-circle').addEventListener('click', (e)=>{ e.stopPropagation(); toggleSeen(f, row); });
+  row.querySelector('.film-info').addEventListener('click', ()=>toggleSeen(f, row));
+  if(f.desc){
+    row.addEventListener('mouseenter', e=>showTip(e, f.desc));
+    row.addEventListener('mousemove', moveTip);
+    row.addEventListener('mouseleave', hideTip);
+  }
+  return row;
+}
+
+function render() {
+  uniqueFilms = buildFilms();
+  buildFilters();
+  const list = document.getElementById('film-list');
+  list.innerHTML = '';
+  uniqueFilms.forEach(f => list.appendChild(createRow(f)));
+  updateStats();
+  applyFilter();
+}
+
+// ---- MODAL AGGIUNGI / MODIFICA ----
+function openModal() {
+  editingKey = null;
+  document.getElementById('modal-title').textContent = 'Aggiungi un film';
+  document.getElementById('modal-save-btn').textContent = 'Aggiungi';
+  ['m-title','m-year','m-dir','m-desc'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('m-genre').selectedIndex=0;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('m-title').focus();
+}
+
+function openEditModal(e, key) {
+  e.stopPropagation();
+  hideTip();
+  const f = uniqueFilms.find(f => filmKey(f)===key);
+  if(!f) return;
+  editingKey = key;
+  document.getElementById('modal-title').textContent = 'Modifica film';
+  document.getElementById('modal-save-btn').textContent = 'Salva';
+  document.getElementById('m-title').value = f.title;
+  document.getElementById('m-year').value = f.year;
+  document.getElementById('m-dir').value = f.dir||'';
+  document.getElementById('m-desc').value = f.desc||'';
+  const sel = document.getElementById('m-genre');
+  sel.value = f.genre;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('m-title').focus();
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  editingKey = null;
+}
+
+function saveFilm() {
+  const title = document.getElementById('m-title').value.trim();
+  const year = parseInt(document.getElementById('m-year').value) || new Date().getFullYear();
+  if(!title){ alert('Inserisci almeno il titolo.'); return; }
+  const data = {
+    title, year,
+    dir: document.getElementById('m-dir').value.trim(),
+    genre: document.getElementById('m-genre').value,
+    desc: document.getElementById('m-desc').value.trim()
+  };
+
+  if(editingKey) {
+    // È un film base?
+    const isBase = BASE_FILMS.some(f => filmKey(f)===editingKey);
+    if(isBase) {
+      // Salva come override
+      editsMap[editingKey] = data;
+      // Se è stato rinominato, aggiorna seenSet
+      const newKey = data.title+'|'+data.year;
+      if(newKey !== editingKey && seenSet.has(editingKey)) {
+        seenSet.delete(editingKey);
+        seenSet.add(newKey);
+      }
+    } else {
+      // Film utente — modifica diretta
+      const idx = userFilms.findIndex(f => filmKey(f)===editingKey);
+      if(idx>=0) {
+        const newKey = data.title+'|'+data.year;
+        if(newKey !== editingKey && seenSet.has(editingKey)) {
+          seenSet.delete(editingKey);
+          seenSet.add(newKey);
+        }
+        userFilms[idx] = data;
+      }
+    }
+  } else {
+    userFilms.push(data);
+  }
+
+  saveState();
+  closeModal();
+  render();
+}
+
+// ---- MODAL ELIMINA ----
+function openDeleteModal(e, key) {
+  e.stopPropagation();
+  hideTip();
+  const f = uniqueFilms.find(f => filmKey(f)===key);
+  if(!f) return;
+  deletingFilm = f;
+  document.getElementById('delete-film-name').textContent = f.title;
+  document.getElementById('delete-overlay').classList.add('open');
+}
+
+function closeDeleteModal() {
+  document.getElementById('delete-overlay').classList.remove('open');
+  deletingFilm = null;
+}
+
+function confirmDelete() {
+  if(!deletingFilm) return;
+  const key = filmKey(deletingFilm);
+  const isBase = BASE_FILMS.some(f => filmKey(f)===key);
+  if(isBase) {
+    deletedKeys.add(key);
+  } else {
+    userFilms = userFilms.filter(f => filmKey(f)!==key);
+  }
+  seenSet.delete(key);
+  saveState();
+  closeDeleteModal();
+  render();
+}
+
+// Chiudi modal cliccando fuori
+document.getElementById('modal-overlay').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+document.getElementById('delete-overlay').addEventListener('click', function(e){ if(e.target===this) closeDeleteModal(); });
+
+render();
+</script>
+</body>
+</html>
