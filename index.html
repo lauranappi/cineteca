@@ -215,13 +215,30 @@ const BASE_FILMS = [
 
 const STORAGE_KEY = 'cineteca_v2';
 
+// Pulizia chiavi vecchie/incompatibili da versioni precedenti del file
+try {
+  localStorage.removeItem('cineteca_seen');
+  localStorage.removeItem('cineteca_custom');
+} catch(e){}
+
 // Carica tutto dallo storage
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch(e){}
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') return parsed;
+    }
+  } catch(e){ console.warn('Stato corrotto, reset:', e); }
   return null;
+}
+
+function asArray(v) {
+  return Array.isArray(v) ? v : [];
+}
+
+function asObject(v) {
+  return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
 }
 
 function saveState() {
@@ -238,13 +255,13 @@ function saveState() {
 const state = loadState();
 
 // Film eliminati (set di "title|year" dei film base)
-let deletedKeys = new Set(state?.deleted || []);
+let deletedKeys = new Set(asArray(state?.deleted));
 
 // Modifiche ai film base (key -> oggetto parziale con le modifiche)
-let editsMap = state?.edits || {};
+let editsMap = asObject(state?.edits);
 
 // Film aggiunti dall'utente
-let userFilms = state?.userFilms || state?.films || [];
+let userFilms = asArray(state?.userFilms) || asArray(state?.films) || [];
 
 // Pre-segnati al primo avvio
 const DEFAULT_SEEN = [
@@ -257,7 +274,7 @@ const DEFAULT_SEEN = [
   "Forrest Gump|1994","Pulp Fiction|1994","Goodfellas|1990","Taxi Driver|1976",
   "Nuovo Cinema Paradiso|1988","Matrix|1999","Annie Hall|1977","La Vita è Bella|1997"
 ];
-let seenSet = new Set(state ? (state.seen || []) : DEFAULT_SEEN);
+let seenSet = new Set(state ? asArray(state.seen) : DEFAULT_SEEN);
 
 function filmKey(f) { return f.title + '|' + f.year; }
 
@@ -281,6 +298,18 @@ function buildFilms() {
 }
 
 let uniqueFilms = buildFilms();
+
+// Rete di sicurezza: se per dati corrotti risultasse una lista vuota, resetta
+if (uniqueFilms.length === 0 && BASE_FILMS.length > 0) {
+  console.warn('Lista vuota rilevata, reset dei dati locali.');
+  deletedKeys = new Set();
+  editsMap = {};
+  userFilms = [];
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
+  uniqueFilms = buildFilms();
+  saveState();
+}
+
 let currentFilter = 'all';
 let editingKey = null; // chiave del film in modifica
 let deletingFilm = null;
