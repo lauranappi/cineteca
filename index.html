@@ -255,6 +255,7 @@ const TIER_ORDER = ['imperdibile', 'consigliato', 'cultura'];
 // ===== STATO =====
 let films = [];          // [{title, year, dir, genre, desc, seen, priority?, tier?}]
 let updatedAt = null;    // ISO, ultima modifica
+let baseRemoteAt = null; // versione del repository da cui parte questo dispositivo
 let dirty = false;       // modifiche non ancora salvate su GitHub
 let syncState = 'idle';  // idle | syncing | error | nolink
 let syncError = '';
@@ -278,11 +279,12 @@ function cleanFilm(f) {
   const o = { title: f.title, year: Number(f.year), dir: f.dir || '', genre: f.genre || 'Altro', desc: f.desc || '', seen: !!f.seen };
   if (!o.seen && f.priority != null) o.priority = f.priority;
   if (f.tier) o.tier = f.tier;
+  if (f.added) o.added = f.added;
   return o;
 }
 
 function saveLocal() {
-  store.set(LS_KEY, { updatedAt, dirty, films: films.map(cleanFilm) });
+  store.set(LS_KEY, { updatedAt, baseRemoteAt, dirty, films: films.map(cleanFilm) });
 }
 
 function touch() {
@@ -382,11 +384,11 @@ async function init() {
   const remoteOk = remote && Array.isArray(remote.films) && remote.films.length;
 
   if (localOk && (local.dirty || !remoteOk || (local.updatedAt || '') > (remote.updatedAt || ''))) {
-    films = local.films; updatedAt = local.updatedAt; dirty = !!local.dirty;
+    films = local.films; updatedAt = local.updatedAt; dirty = !!local.dirty; baseRemoteAt = local.baseRemoteAt || null;
   } else if (remoteOk) {
-    films = remote.films; updatedAt = remote.updatedAt; dirty = false;
+    films = remote.films; updatedAt = remote.updatedAt; dirty = false; baseRemoteAt = remote.updatedAt;
   } else if (localOk) {
-    films = local.films; updatedAt = local.updatedAt; dirty = !!local.dirty;
+    films = local.films; updatedAt = local.updatedAt; dirty = !!local.dirty; baseRemoteAt = local.baseRemoteAt || null;
   } else {
     $('film-list').innerHTML = '<div class="loading">Impossibile caricare la lista. Controlla la connessione e ricarica.</div>';
     return;
@@ -413,6 +415,28 @@ function scheduleAutoSync(delay = 2500) {
   autoSyncTimer = setTimeout(() => sync(), delay);
 }
 
+let merged = false;
+// Parte dalla versione del repository e ci riporta sopra solo quello che questo dispositivo ha aggiunto:
+// film segnati come visti e film nuovi. Ordine, fasce e modifiche restano quelli del repository.
+function mergeInto(remoteData) {
+  const local = new Map(films.map(f => [filmKey(f), f]));
+  const out = remoteData.films.map(f => ({ ...f }));
+  const keys = new Set(out.map(filmKey));
+  for (const f of out) { const l = local.get(filmKey(f)); if (l && l.seen && !f.seen) f.seen = true; }
+  films = out;
+  for (const [k, l] of local) {
+    if (!keys.has(k) && l.added && l.added > (baseRemoteAt || '')) {
+      films.push({ ...l, priority: priorityForTier(l.tier || 'consigliato') });
+    }
+  }
+  renumber();
+  updatedAt = new Date().toISOString();
+  merged = true;
+  saveLocal();
+  buildFilters();
+  renderAll(true);
+}
+
 async function sync() {
   const token = getToken();
   if (!token) { openTokenModal(); return; }
@@ -421,18 +445,27 @@ async function sync() {
   const stamp = updatedAt;
   const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
   try {
-    const body = JSON.stringify({ version: 3, updatedAt, films: films.map(cleanFilm) }, null, 1) + '\n';
+    let body = JSON.stringify({ version: 3, updatedAt, films: films.map(cleanFilm) }, null, 1) + '\n';
     for (let attempt = 0; attempt < 2; attempt++) {
       const g = await fetch(API_URL + '?ref=' + REPO.branch + '&t=' + Date.now(), { headers, cache: 'no-store' });
       if (g.status === 401 || g.status === 403) throw new Error('token');
       if (!g.ok) throw new Error('lettura ' + g.status);
-      const { sha } = await g.json();
+      const info = await g.json();
+      const sha = info.sha;
+      let remoteData = null;
+      try { remoteData = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob((info.content || '').replace(/\n/g, '')), c => c.charCodeAt(0)))); } catch (e) {}
+      if (remoteData && Array.isArray(remoteData.films) && remoteData.updatedAt && remoteData.updatedAt !== baseRemoteAt && remoteData.updatedAt !== updatedAt) {
+        // il repository è cambiato da un altro dispositivo: unisci invece di sovrascrivere
+        mergeInto(remoteData);
+        body = JSON.stringify({ version: 3, updatedAt, films: films.map(cleanFilm) }, null, 1) + '\n';
+      }
       const p = await fetch(API_URL, {
         method: 'PUT', headers,
         body: JSON.stringify({ message: 'Cineteca: aggiorna la lista', content: utf8ToBase64(body), sha, branch: REPO.branch }),
       });
       if (p.ok) {
-        if (updatedAt === stamp) { dirty = false; saveLocal(); }
+        baseRemoteAt = updatedAt;
+        if (updatedAt === stamp || merged) { dirty = false; } saveLocal(); merged = false;
         syncState = 'idle'; renderSync();
         if (dirty) scheduleAutoSync();
         return;
@@ -740,7 +773,7 @@ function saveFilm() {
     if (!f.seen && tierChanged) f.priority = priorityForTier(tier);
     if (openKey === editingKey) openKey = newKey;
   } else {
-    films.push({ ...data, seen: false, tier, priority: priorityForTier(tier) });
+    films.push({ ...data, seen: false, tier, priority: priorityForTier(tier), added: new Date().toISOString() });
     view = 'queue';
   }
   renumber();
@@ -794,6 +827,19 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeOverlays();
   if (e.key === 'Enter' && $('modal-overlay').classList.contains('open') && e.target.tagName !== 'TEXTAREA') saveFilm();
 });
+
+async function refreshIfStale() {
+  if (dirty || syncState === 'syncing' || document.visibilityState !== 'visible') return;
+  try {
+    const remote = await fetchRemote();
+    if (remote && Array.isArray(remote.films) && (remote.updatedAt || '') > (updatedAt || '')) {
+      films = remote.films; updatedAt = remote.updatedAt; baseRemoteAt = remote.updatedAt;
+      saveLocal(); buildFilters(); renderAll(true);
+    }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', refreshIfStale);
+window.addEventListener('focus', refreshIfStale);
 
 init();
 </script>
