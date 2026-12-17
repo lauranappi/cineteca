@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-17T19:37:04.561Z",
+ "updatedAt": "2026-12-17T19:55:43.612Z",
  "films": [
   {
    "title": "Il Padrino",
@@ -105,8 +105,8 @@
    "genre": "Dramma",
    "desc": "Hollywood e la decadenza di una diva. Narrato da un cadavere — cinema nero assoluto.",
    "seen": false,
-   "priority": 8,
-   "tier": "imperdibile"
+   "priority": 21,
+   "tier": "consigliato"
   },
   {
    "title": "Schindler's List",
@@ -123,8 +123,8 @@
    "genre": "Avventura",
    "desc": "Epopea monumentale nel deserto. Fotografia e regia tra le più grandi nella storia del cinema.",
    "seen": false,
-   "priority": 32,
-   "tier": "consigliato"
+   "priority": 38,
+   "tier": "cultura"
   },
   {
    "title": "Blade Runner",
@@ -205,8 +205,8 @@
    "genre": "Western",
    "desc": "Il western definitivo di Leone, con una delle aperture più lente e ipnotiche della storia.",
    "seen": false,
-   "priority": 30,
-   "tier": "consigliato"
+   "priority": 37,
+   "tier": "cultura"
   },
   {
    "title": "Il buono, il brutto, il cattivo",
@@ -215,7 +215,7 @@
    "genre": "Western",
    "desc": "Ennio Morricone + Clint Eastwood + Leone = l'apice assoluto del western all'italiana.",
    "seen": false,
-   "priority": 31,
+   "priority": 28,
    "tier": "consigliato"
   },
   {
@@ -225,7 +225,7 @@
    "genre": "Fantascienza",
    "desc": "Muto e in bianco e nero, ancora visivamente sconvolgente. La fantascienza nasce qui.",
    "seen": false,
-   "priority": 48,
+   "priority": 53,
    "tier": "cultura"
   },
   {
@@ -261,8 +261,8 @@
    "genre": "Dramma",
    "desc": "Roma, il jet set, il vuoto esistenziale. Marcello Mastroianni iconico. Fellini al suo massimo.",
    "seen": false,
-   "priority": 22,
-   "tier": "consigliato"
+   "priority": 40,
+   "tier": "cultura"
   },
   {
    "title": "Matrix",
@@ -288,7 +288,7 @@
    "genre": "Dramma",
    "desc": "Neorealismo italiano puro. Un padre e un figlio per le strade di Roma. Straziante.",
    "seen": false,
-   "priority": 25,
+   "priority": 17,
    "tier": "consigliato"
   },
   {
@@ -298,7 +298,7 @@
    "genre": "Dramma",
    "desc": "Sopravvivenza durante l'Olocausto. Adrien Brody in una delle migliori performance della storia.",
    "seen": false,
-   "priority": 14,
+   "priority": 15,
    "tier": "imperdibile"
   },
   {
@@ -308,7 +308,7 @@
    "genre": "Thriller",
    "desc": "Hollywood come labirinto onirico. Lynch al suo più affascinante e indecifrabile.",
    "seen": false,
-   "priority": 6,
+   "priority": 13,
    "tier": "imperdibile"
   },
   {
@@ -318,7 +318,7 @@
    "genre": "Thriller",
    "desc": "Una valigia di soldi, Anton Chigurh. I Coen Brothers firmano un capolavoro di tensione assoluta.",
    "seen": false,
-   "priority": 9,
+   "priority": 7,
    "tier": "imperdibile"
   },
   {
@@ -328,7 +328,7 @@
    "genre": "Dramma",
    "desc": "Cinema muto al suo apice poetico. Una storia d'amore e redenzione visivamente perfetta.",
    "seen": false,
-   "priority": 47,
+   "priority": 52,
    "tier": "cultura"
   },
   {
@@ -338,8 +338,8 @@
    "genre": "Commedia",
    "desc": "Chaplin prende in giro Hitler con un coraggio straordinario. Il monologo finale è eterno.",
    "seen": false,
-   "priority": 42,
-   "tier": "cultura"
+   "priority": 33,
+   "tier": "consigliato"
   },
   {
    "title": "Tempi Moderni",
@@ -348,8 +348,8 @@
    "genre": "Commedia",
    "desc": "L'operaio contro la macchina industriale. Chaplin inventa la critica sociale nel cinema comico.",
    "seen": false,
-   "priority": 43,
-   "tier": "cultura"
+   "priority": 34,
+   "tier": "consigliato"
   },
   {
    "title": "Singin' in the Rain",
@@ -358,7 +358,7 @@
    "genre": "Musical",
    "desc": "Il musical più amato di sempre. Gene Kelly sotto la pioggia è un'immagine senza tempo.",
    "seen": false,
-   "priority": 46,
+   "priority": 51,
    "tier": "cultura"
   },
   {
@@ -368,7 +368,7 @@
    "genre": "Dramma",
    "desc": "Salieri invidiato da Mozart o da Dio? Un film sulla mediocrità di fronte al genio. Straordinario.",
    "seen": false,
-   "priority": 7,
+   "priority": 3,
    "tier": "imperdibile"
   },
   {
@@ -394,8 +394,8 @@
    "genre": "Commedia",
    "desc": "New York in bianco e nero, Gershwin in sottofondo. Una lettera d'amore alla città.",
    "seen": false,
-   "priority": 38,
-   "tier": "cultura"
+   "priority": 30,
+   "tier": "consigliato"
   },
   {
    "title": "Persona",
@@ -412,7 +412,7 @@
    "genre": "Dramma",
    "desc": "Un cavaliere gioca a scacchi con la Morte. Bergman affronta la fede e il senso della vita.",
    "seen": false,
-   "priority": 18,
+   "priority": 24,
    "tier": "consigliato"
   },
   {
@@ -422,7 +422,7 @@
    "genre": "Dramma",
    "desc": "Un vecchio professore fa un viaggio in auto e ripercorre la sua vita. Malinconico e bellissimo.",
    "seen": false,
-   "priority": 5,
+   "priority": 11,
    "tier": "imperdibile"
   },
   {
@@ -432,7 +432,7 @@
    "genre": "Dramma",
    "desc": "Un telegiornalista impazzisce in diretta. Una satira sui media profetica come poche nella storia.",
    "seen": false,
-   "priority": 3,
+   "priority": 1,
    "tier": "imperdibile"
   },
   {
@@ -442,7 +442,7 @@
    "genre": "Dramma",
    "desc": "Una giovane attrice si insinua nella vita di una diva. Dialoghi taglienti come rasoi.",
    "seen": false,
-   "priority": 21,
+   "priority": 18,
    "tier": "consigliato"
   },
   {
@@ -452,7 +452,7 @@
    "genre": "Commedia",
    "desc": "Un impiegato presta il suo appartamento ai capi per i loro incontri. Wilder perfetto.",
    "seen": false,
-   "priority": 20,
+   "priority": 19,
    "tier": "consigliato"
   },
   {
@@ -471,8 +471,8 @@
    "genre": "Thriller",
    "desc": "Uno dei thriller più intelligenti mai scritti — finale che non ti aspetti mai.",
    "seen": false,
-   "priority": 39,
-   "tier": "cultura"
+   "priority": 31,
+   "tier": "consigliato"
   },
   {
    "title": "On the Waterfront",
@@ -481,8 +481,8 @@
    "genre": "Dramma",
    "desc": "Marlon Brando nei docks di New York. Un uomo che sceglie tra omertà e coscienza.",
    "seen": false,
-   "priority": 19,
-   "tier": "consigliato"
+   "priority": 14,
+   "tier": "imperdibile"
   },
   {
    "title": "A Streetcar Named Desire",
@@ -491,7 +491,7 @@
    "genre": "Dramma",
    "desc": "Brando e Vivien Leigh — tensione erotica e psicologica esplosiva. Teatro portato al cinema.",
    "seen": false,
-   "priority": 23,
+   "priority": 20,
    "tier": "consigliato"
   },
   {
@@ -501,7 +501,7 @@
    "genre": "Commedia",
    "desc": "Una casa di campagna borghese, una caccia, tutti mentono a tutti. Renoir — grande cinema.",
    "seen": false,
-   "priority": 41,
+   "priority": 48,
    "tier": "cultura"
   },
   {
@@ -511,7 +511,7 @@
    "genre": "Dramma",
    "desc": "Un ragazzo incompreso fugge dalla famiglia e dalla scuola. La Nouvelle Vague comincia qui.",
    "seen": false,
-   "priority": 34,
+   "priority": 32,
    "tier": "consigliato"
   },
   {
@@ -521,7 +521,7 @@
    "genre": "Thriller",
    "desc": "Godard con la macchina a mano per le strade di Parigi. La Nouvelle Vague al suo manifesto.",
    "seen": false,
-   "priority": 44,
+   "priority": 49,
    "tier": "cultura"
   },
   {
@@ -531,7 +531,7 @@
    "genre": "Dramma",
    "desc": "Brigitte Bardot, Jack Palance, Fritz Lang — il cinema che parla di sé stesso. Sontuoso.",
    "seen": false,
-   "priority": 45,
+   "priority": 50,
    "tier": "cultura"
   },
   {
@@ -541,8 +541,8 @@
    "genre": "Guerra",
    "desc": "Girato durante l'occupazione nazista di Roma. Il neorealismo italiano nasce qui.",
    "seen": false,
-   "priority": 36,
-   "tier": "cultura"
+   "priority": 29,
+   "tier": "consigliato"
   },
   {
    "title": "Paisà",
@@ -551,7 +551,7 @@
    "genre": "Guerra",
    "desc": "Sei episodi dell'Italia liberata. Rossellini testimone del suo tempo — potente e crudo.",
    "seen": false,
-   "priority": 40,
+   "priority": 46,
    "tier": "cultura"
   },
   {
@@ -569,7 +569,7 @@
    "genre": "Dramma",
    "desc": "Un ragazzo cerca lavoro a Milano. Neorealismo italiano sobrio e commovente.",
    "seen": false,
-   "priority": 37,
+   "priority": 47,
    "tier": "cultura"
   },
   {
@@ -579,8 +579,8 @@
    "genre": "Dramma",
    "desc": "Una donna scompare su un'isola e nessuno la cerca davvero. Antonioni inventa il cinema moderno.",
    "seen": false,
-   "priority": 27,
-   "tier": "consigliato"
+   "priority": 43,
+   "tier": "cultura"
   },
   {
    "title": "Blow-Up",
@@ -589,8 +589,8 @@
    "genre": "Thriller",
    "desc": "Un fotografo crede di aver immortalato un omicidio. La realtà si dissolve nell'immagine.",
    "seen": false,
-   "priority": 28,
-   "tier": "consigliato"
+   "priority": 44,
+   "tier": "cultura"
   },
   {
    "title": "Rocco e i suoi fratelli",
@@ -599,8 +599,8 @@
    "genre": "Dramma",
    "desc": "Immigrazione dal Sud al Nord. Una famiglia meridionale a Milano — epopea popolare italiana.",
    "seen": false,
-   "priority": 12,
-   "tier": "imperdibile"
+   "priority": 22,
+   "tier": "consigliato"
   },
   {
    "title": "Il Gattopardo",
@@ -609,8 +609,8 @@
    "genre": "Dramma",
    "desc": "La Sicilia risorgimentale attraverso gli occhi di un principe. Burt Lancaster magnifico.",
    "seen": false,
-   "priority": 29,
-   "tier": "consigliato"
+   "priority": 39,
+   "tier": "cultura"
   },
   {
    "title": "Amarcord",
@@ -619,8 +619,8 @@
    "genre": "Dramma",
    "desc": "Rimini anni '30, il fascismo, l'infanzia. Fellini ricorda con nostalgia e ironia pungente.",
    "seen": false,
-   "priority": 33,
-   "tier": "consigliato"
+   "priority": 41,
+   "tier": "cultura"
   },
   {
    "title": "Il Conformista",
@@ -638,8 +638,8 @@
    "genre": "Dramma",
    "desc": "Un uomo torna dal deserto e cerca di ricostruire la sua vita. Ry Cooder, malinconia americana.",
    "seen": false,
-   "priority": 26,
-   "tier": "consigliato"
+   "priority": 36,
+   "tier": "cultura"
   },
   {
    "title": "Wings of Desire",
@@ -648,8 +648,8 @@
    "genre": "Dramma",
    "desc": "Gli angeli vegliano su Berlino est. Poesia visiva — uno dei film più belli degli anni '80.",
    "seen": false,
-   "priority": 35,
-   "tier": "consigliato"
+   "priority": 42,
+   "tier": "cultura"
   },
   {
    "title": "Quel pomeriggio di un giorno da cani",
@@ -682,8 +682,8 @@
    "genre": "Thriller",
    "desc": "Un esperto di intercettazioni sente qualcosa che non doveva. Paranoia, colpa e solitudine anni '70.",
    "seen": false,
-   "priority": 1,
-   "tier": "imperdibile"
+   "priority": 16,
+   "tier": "consigliato"
   },
   {
    "title": "Qualcuno volò sul nido del cuculo",
@@ -701,7 +701,7 @@
    "genre": "Thriller",
    "desc": "Un commissario uccide l'amante e semina indizi contro sé stesso. Psicologia del potere all'italiana.",
    "seen": false,
-   "priority": 2,
+   "priority": 6,
    "tier": "imperdibile"
   },
   {
@@ -711,7 +711,7 @@
    "genre": "Dramma",
    "desc": "Un delitto raccontato da quattro testimoni, quattro verità diverse. La soggettività messa in scena.",
    "seen": false,
-   "priority": 4,
+   "priority": 5,
    "tier": "imperdibile"
   },
   {
@@ -721,8 +721,8 @@
    "genre": "Dramma",
    "desc": "Due anziani genitori in visita ai figli troppo occupati. Semplicissimo e devastante.",
    "seen": false,
-   "priority": 10,
-   "tier": "imperdibile"
+   "priority": 35,
+   "tier": "cultura"
   },
   {
    "title": "Vivere",
@@ -731,8 +731,8 @@
    "genre": "Dramma",
    "desc": "Un burocrate scopre di dover morire e cerca un senso alla propria vita. Kurosawa esistenziale.",
    "seen": false,
-   "priority": 15,
-   "tier": "imperdibile"
+   "priority": 26,
+   "tier": "consigliato"
   },
   {
    "title": "Harakiri",
@@ -741,8 +741,8 @@
    "genre": "Dramma",
    "desc": "Un samurai chiede di morire nel cortile di un clan. Critica feroce dell'onore e dell'ipocrisia.",
    "seen": false,
-   "priority": 13,
-   "tier": "imperdibile"
+   "priority": 25,
+   "tier": "consigliato"
   },
   {
    "title": "I sette samurai",
@@ -751,7 +751,7 @@
    "genre": "Avventura",
    "desc": "Un villaggio assolda sette samurai contro i banditi. Il modello di tutto il cinema d'azione.",
    "seen": false,
-   "priority": 24,
+   "priority": 27,
    "tier": "consigliato"
   },
   {
@@ -761,8 +761,8 @@
    "genre": "Dramma",
    "desc": "Un reduce instabile e il carismatico capo di una setta. Dipendenza, manipolazione, bisogno di un padre.",
    "seen": false,
-   "priority": 11,
-   "tier": "imperdibile"
+   "priority": 23,
+   "tier": "consigliato"
   },
   {
    "title": "Stalker",
@@ -771,8 +771,8 @@
    "genre": "Fantascienza",
    "desc": "Tre uomini cercano la Stanza che esaudisce i desideri. Filosofia allo stato puro, lentissimo e ipnotico.",
    "seen": false,
-   "priority": 16,
-   "tier": "imperdibile"
+   "priority": 45,
+   "tier": "cultura"
   },
   {
    "title": "Scene da un matrimonio",
@@ -781,7 +781,57 @@
    "genre": "Dramma",
    "desc": "Dieci anni di una coppia che si sfalda. Bergman senza enigmi: solo psicologia e dialoghi.",
    "seen": false,
-   "priority": 17,
+   "priority": 12,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Parasite",
+   "year": 2019,
+   "dir": "Bong Joon-ho",
+   "genre": "Thriller",
+   "desc": "Una famiglia povera si infiltra in una casa ricca. Lotta di classe come thriller: teso, feroce, divertente.",
+   "seen": false,
+   "priority": 2,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Whiplash",
+   "year": 2014,
+   "dir": "Damien Chazelle",
+   "genre": "Dramma",
+   "desc": "Un batterista e un maestro sadico. Ambizione, abuso e il prezzo dell'eccellenza, a ritmo serratissimo.",
+   "seen": false,
+   "priority": 4,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Fight Club",
+   "year": 1999,
+   "dir": "David Fincher",
+   "genre": "Thriller",
+   "desc": "Un impiegato insonne e un alter ego anarchico. Identità, mascolinità e consumismo, con un colpo di scena celebre.",
+   "seen": false,
+   "priority": 9,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Heat - La sfida",
+   "year": 1995,
+   "dir": "Michael Mann",
+   "genre": "Thriller",
+   "desc": "Al Pacino poliziotto contro De Niro rapinatore. Due uomini identici sui lati opposti della legge.",
+   "seen": false,
+   "priority": 8,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Il cigno nero",
+   "year": 2010,
+   "dir": "Darren Aronofsky",
+   "genre": "Thriller",
+   "desc": "Una ballerina perfezionista si sdoppia mentre prepara il ruolo della vita. Persona in forma di thriller.",
+   "seen": false,
+   "priority": 10,
    "tier": "imperdibile"
   }
  ]
