@@ -1,0 +1,794 @@
+{
+ "version": 3,
+ "updatedAt": "2026-12-17T11:00:00.000Z",
+ "films": [
+  {
+   "title": "Il Padrino",
+   "year": 1972,
+   "dir": "Francis Ford Coppola",
+   "genre": "Dramma",
+   "desc": "L'epopea della famiglia Corleone. Forse il film più perfetto mai girato — potere, famiglia, tradimento.",
+   "seen": true
+  },
+  {
+   "title": "Il Padrino - Parte II",
+   "year": 1974,
+   "dir": "Francis Ford Coppola",
+   "genre": "Dramma",
+   "desc": "Uno dei rarissimi sequel superiori all'originale. Passato e presente si intrecciano magistralmente.",
+   "seen": true
+  },
+  {
+   "title": "Psycho",
+   "year": 1960,
+   "dir": "Alfred Hitchcock",
+   "genre": "Thriller",
+   "desc": "Il maestro del brivido al suo apice. La scena della doccia ha cambiato il cinema per sempre.",
+   "seen": true
+  },
+  {
+   "title": "La Finestra sul Cortile",
+   "year": 1954,
+   "dir": "Alfred Hitchcock",
+   "genre": "Thriller",
+   "desc": "Un fotografo spia i vicini dalla finestra. Tensione millimetrica, puro Hitchcock.",
+   "seen": true
+  },
+  {
+   "title": "Vertigo",
+   "year": 1958,
+   "dir": "Alfred Hitchcock",
+   "genre": "Thriller",
+   "desc": "Il capolavoro più personale e ossessivo di Hitchcock. Identità, desiderio, perdita.",
+   "seen": true
+  },
+  {
+   "title": "2001: Odissea nello Spazio",
+   "year": 1968,
+   "dir": "Stanley Kubrick",
+   "genre": "Fantascienza",
+   "desc": "Un viaggio cosmico sull'evoluzione e l'ignoto. Cinema come esperienza visiva e filosofica pura.",
+   "seen": true
+  },
+  {
+   "title": "Arancia Meccanica",
+   "year": 1971,
+   "dir": "Stanley Kubrick",
+   "genre": "Dramma",
+   "desc": "Distopia violenta e visionaria. Kubrick al massimo della sua provocazione artistica.",
+   "seen": true
+  },
+  {
+   "title": "Shining",
+   "year": 1980,
+   "dir": "Stanley Kubrick",
+   "genre": "Thriller",
+   "desc": "Jack Nicholson in uno dei ruoli più inquietanti della storia. Orrore psicologico totale.",
+   "seen": true
+  },
+  {
+   "title": "Barry Lyndon",
+   "year": 1975,
+   "dir": "Stanley Kubrick",
+   "genre": "Dramma",
+   "desc": "Illuminato a lume di candela, dipinto come un quadro fiammingo. Kubrick più sottovalutato.",
+   "seen": true
+  },
+  {
+   "title": "12 Uomini Arrabbiati",
+   "year": 1957,
+   "dir": "Sidney Lumet",
+   "genre": "Dramma",
+   "desc": "Una giuria, una stanza, un dibattito. Tensione narrativa pura — solo bravura, zero effetti speciali.",
+   "seen": true
+  },
+  {
+   "title": "Apocalypse Now",
+   "year": 1979,
+   "dir": "Francis Ford Coppola",
+   "genre": "Guerra",
+   "desc": "La guerra del Vietnam come discesa nel cuore di tenebra. Visivamente allucinante e indimenticabile.",
+   "seen": true
+  },
+  {
+   "title": "A qualcuno piace caldo",
+   "year": 1959,
+   "dir": "Billy Wilder",
+   "genre": "Commedia",
+   "desc": "La commedia più divertente di sempre secondo molti critici. Marilyn Monroe al suo meglio.",
+   "seen": true
+  },
+  {
+   "title": "Viale del tramonto",
+   "year": 1950,
+   "dir": "Billy Wilder",
+   "genre": "Dramma",
+   "desc": "Hollywood e la decadenza di una diva. Narrato da un cadavere — cinema nero assoluto.",
+   "seen": false,
+   "priority": 11,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Schindler's List",
+   "year": 1993,
+   "dir": "Steven Spielberg",
+   "genre": "Dramma",
+   "desc": "Un industriale che salva migliaia di ebrei. Spielberg firma il suo capolavoro umano e visivo.",
+   "seen": true
+  },
+  {
+   "title": "Lawrence d'Arabia",
+   "year": 1962,
+   "dir": "David Lean",
+   "genre": "Avventura",
+   "desc": "Epopea monumentale nel deserto. Fotografia e regia tra le più grandi nella storia del cinema.",
+   "seen": false,
+   "priority": 37,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Blade Runner",
+   "year": 1982,
+   "dir": "Ridley Scott",
+   "genre": "Fantascienza",
+   "desc": "Noir distopico tra umani e androidi. Ha definito l'estetica cyberpunk per decenni.",
+   "seen": true
+  },
+  {
+   "title": "Casablanca",
+   "year": 1942,
+   "dir": "Michael Curtiz",
+   "genre": "Dramma",
+   "desc": "Amore, guerra e sacrificio. Ogni scena è un'icona del cinema mondiale. Bogart immortale.",
+   "seen": true
+  },
+  {
+   "title": "Le ali della libertà",
+   "year": 1994,
+   "dir": "Frank Darabont",
+   "genre": "Dramma",
+   "desc": "La speranza che sopravvive a tutto. Probabilmente il film più amato di sempre su IMDb.",
+   "seen": true
+  },
+  {
+   "title": "Quarto Potere",
+   "year": 1941,
+   "dir": "Orson Welles",
+   "genre": "Dramma",
+   "desc": "Considerato il più grande film della storia. Un magnate della stampa raccontato dai suoi ricordi.",
+   "seen": true
+  },
+  {
+   "title": "Il Silenzio degli Innocenti",
+   "year": 1991,
+   "dir": "Jonathan Demme",
+   "genre": "Thriller",
+   "desc": "Hannibal Lecter è uno dei villain più terrificanti della storia. Oscar per tutti e 5 i premi principali.",
+   "seen": true
+  },
+  {
+   "title": "Forrest Gump",
+   "year": 1994,
+   "dir": "Robert Zemeckis",
+   "genre": "Dramma",
+   "desc": "Mezzo secolo di storia americana attraverso gli occhi di un uomo semplice. Emozionante e unico.",
+   "seen": true
+  },
+  {
+   "title": "Pulp Fiction",
+   "year": 1994,
+   "dir": "Quentin Tarantino",
+   "genre": "Thriller",
+   "desc": "Tarantino reinventa il cinema con dialoghi, struttura non lineare e personaggi indimenticabili.",
+   "seen": true
+  },
+  {
+   "title": "Goodfellas",
+   "year": 1990,
+   "dir": "Martin Scorsese",
+   "genre": "Dramma",
+   "desc": "La mafia raccontata dall'interno con ritmo fulminante. Scorsese al suo meglio assoluto.",
+   "seen": true
+  },
+  {
+   "title": "Taxi Driver",
+   "year": 1976,
+   "dir": "Martin Scorsese",
+   "genre": "Dramma",
+   "desc": "Un veterano del Vietnam deriva nella follia notturna di New York. De Niro leggendario.",
+   "seen": true
+  },
+  {
+   "title": "C'era una volta il West",
+   "year": 1968,
+   "dir": "Sergio Leone",
+   "genre": "Western",
+   "desc": "Il western definitivo di Leone, con una delle aperture più lente e ipnotiche della storia.",
+   "seen": false,
+   "priority": 35,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Il buono, il brutto, il cattivo",
+   "year": 1966,
+   "dir": "Sergio Leone",
+   "genre": "Western",
+   "desc": "Ennio Morricone + Clint Eastwood + Leone = l'apice assoluto del western all'italiana.",
+   "seen": false,
+   "priority": 36,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Metropolis",
+   "year": 1927,
+   "dir": "Fritz Lang",
+   "genre": "Fantascienza",
+   "desc": "Muto e in bianco e nero, ancora visivamente sconvolgente. La fantascienza nasce qui.",
+   "seen": false,
+   "priority": 54,
+   "tier": "cultura"
+  },
+  {
+   "title": "Nuovo Cinema Paradiso",
+   "year": 1988,
+   "dir": "Giuseppe Tornatore",
+   "genre": "Dramma",
+   "desc": "Una lettera d'amore al cinema e all'infanzia siciliana. Morricone firma una colonna sonora sublime.",
+   "seen": true
+  },
+  {
+   "title": "La Grande Bellezza",
+   "year": 2013,
+   "dir": "Paolo Sorrentino",
+   "genre": "Dramma",
+   "desc": "Roma, la decadenza, la bellezza perduta. Oscar al miglior film straniero. Visivamente stupefacente.",
+   "seen": false,
+   "priority": 41,
+   "tier": "consigliato"
+  },
+  {
+   "title": "8½",
+   "year": 1963,
+   "dir": "Federico Fellini",
+   "genre": "Dramma",
+   "desc": "Un regista in crisi creativa. Autobiografico e onirico — Fellini inventa un linguaggio nuovo.",
+   "seen": false,
+   "priority": 25,
+   "tier": "consigliato"
+  },
+  {
+   "title": "La Dolce Vita",
+   "year": 1960,
+   "dir": "Federico Fellini",
+   "genre": "Dramma",
+   "desc": "Roma, il jet set, il vuoto esistenziale. Marcello Mastroianni iconico. Fellini al suo massimo.",
+   "seen": false,
+   "priority": 26,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Matrix",
+   "year": 1999,
+   "dir": "Wachowski Sisters",
+   "genre": "Fantascienza",
+   "desc": "Una rivoluzione visiva e concettuale che ha cambiato il cinema d'azione per sempre.",
+   "seen": true
+  },
+  {
+   "title": "Eternal Sunshine of the Spotless Mind",
+   "year": 2004,
+   "dir": "Michel Gondry",
+   "genre": "Dramma",
+   "desc": "L'amore e la memoria. La fantascienza usata per fare poesia pura sul cuore.",
+   "seen": false,
+   "priority": 31,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Ladri di Biciclette",
+   "year": 1948,
+   "dir": "Vittorio De Sica",
+   "genre": "Dramma",
+   "desc": "Neorealismo italiano puro. Un padre e un figlio per le strade di Roma. Straziante.",
+   "seen": false,
+   "priority": 29,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Il Pianista",
+   "year": 2002,
+   "dir": "Roman Polanski",
+   "genre": "Dramma",
+   "desc": "Sopravvivenza durante l'Olocausto. Adrien Brody in una delle migliori performance della storia.",
+   "seen": false,
+   "priority": 17,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Mulholland Drive",
+   "year": 2001,
+   "dir": "David Lynch",
+   "genre": "Thriller",
+   "desc": "Hollywood come labirinto onirico. Lynch al suo più affascinante e indecifrabile.",
+   "seen": false,
+   "priority": 9,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "No Country for Old Men",
+   "year": 2007,
+   "dir": "Coen Brothers",
+   "genre": "Thriller",
+   "desc": "Una valigia di soldi, Anton Chigurh. I Coen Brothers firmano un capolavoro di tensione assoluta.",
+   "seen": false,
+   "priority": 12,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Sunrise",
+   "year": 1927,
+   "dir": "F.W. Murnau",
+   "genre": "Dramma",
+   "desc": "Cinema muto al suo apice poetico. Una storia d'amore e redenzione visivamente perfetta.",
+   "seen": false,
+   "priority": 53,
+   "tier": "cultura"
+  },
+  {
+   "title": "Il Grande Dittatore",
+   "year": 1940,
+   "dir": "Charlie Chaplin",
+   "genre": "Commedia",
+   "desc": "Chaplin prende in giro Hitler con un coraggio straordinario. Il monologo finale è eterno.",
+   "seen": false,
+   "priority": 48,
+   "tier": "cultura"
+  },
+  {
+   "title": "Tempi Moderni",
+   "year": 1936,
+   "dir": "Charlie Chaplin",
+   "genre": "Commedia",
+   "desc": "L'operaio contro la macchina industriale. Chaplin inventa la critica sociale nel cinema comico.",
+   "seen": false,
+   "priority": 49,
+   "tier": "cultura"
+  },
+  {
+   "title": "Singin' in the Rain",
+   "year": 1952,
+   "dir": "Gene Kelly / Stanley Donen",
+   "genre": "Musical",
+   "desc": "Il musical più amato di sempre. Gene Kelly sotto la pioggia è un'immagine senza tempo.",
+   "seen": false,
+   "priority": 52,
+   "tier": "cultura"
+  },
+  {
+   "title": "Amadeus",
+   "year": 1984,
+   "dir": "Miloš Forman",
+   "genre": "Dramma",
+   "desc": "Salieri invidiato da Mozart o da Dio? Un film sulla mediocrità di fronte al genio. Straordinario.",
+   "seen": false,
+   "priority": 10,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Chinatown",
+   "year": 1974,
+   "dir": "Roman Polanski",
+   "genre": "Thriller",
+   "desc": "Noir anni '70 al suo meglio assoluto. Jack Nicholson investigatore in una Los Angeles corrotta.",
+   "seen": true
+  },
+  {
+   "title": "Annie Hall",
+   "year": 1977,
+   "dir": "Woody Allen",
+   "genre": "Commedia",
+   "desc": "La commedia romantica reinventata. Allen parla direttamente alla camera, rompe ogni convenzione.",
+   "seen": true
+  },
+  {
+   "title": "Manhattan",
+   "year": 1979,
+   "dir": "Woody Allen",
+   "genre": "Commedia",
+   "desc": "New York in bianco e nero, Gershwin in sottofondo. Una lettera d'amore alla città.",
+   "seen": false,
+   "priority": 44,
+   "tier": "cultura"
+  },
+  {
+   "title": "Persona",
+   "year": 1966,
+   "dir": "Ingmar Bergman",
+   "genre": "Dramma",
+   "desc": "Due donne, una fusione di identità. Bergman al suo più enigmatico e radicale.",
+   "seen": true
+  },
+  {
+   "title": "Il Settimo Sigillo",
+   "year": 1957,
+   "dir": "Ingmar Bergman",
+   "genre": "Dramma",
+   "desc": "Un cavaliere gioca a scacchi con la Morte. Bergman affronta la fede e il senso della vita.",
+   "seen": false,
+   "priority": 21,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Wild Strawberries",
+   "year": 1957,
+   "dir": "Ingmar Bergman",
+   "genre": "Dramma",
+   "desc": "Un vecchio professore fa un viaggio in auto e ripercorre la sua vita. Malinconico e bellissimo.",
+   "seen": false,
+   "priority": 8,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Network",
+   "year": 1976,
+   "dir": "Sidney Lumet",
+   "genre": "Dramma",
+   "desc": "Un telegiornalista impazzisce in diretta. Una satira sui media profetica come poche nella storia.",
+   "seen": false,
+   "priority": 6,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "All About Eve",
+   "year": 1950,
+   "dir": "Joseph L. Mankiewicz",
+   "genre": "Dramma",
+   "desc": "Una giovane attrice si insinua nella vita di una diva. Dialoghi taglienti come rasoi.",
+   "seen": false,
+   "priority": 24,
+   "tier": "consigliato"
+  },
+  {
+   "title": "The Apartment",
+   "year": 1960,
+   "dir": "Billy Wilder",
+   "genre": "Commedia",
+   "desc": "Un impiegato presta il suo appartamento ai capi per i loro incontri. Wilder perfetto.",
+   "seen": false,
+   "priority": 23,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Double Indemnity",
+   "year": 1944,
+   "dir": "Billy Wilder",
+   "genre": "Thriller",
+   "desc": "Il noir definitivo. Un assicuratore e una donna pianificano il delitto perfetto.",
+   "seen": false,
+   "priority": 4,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Witness for the Prosecution",
+   "year": 1957,
+   "dir": "Billy Wilder",
+   "genre": "Thriller",
+   "desc": "Uno dei thriller più intelligenti mai scritti — finale che non ti aspetti mai.",
+   "seen": false,
+   "priority": 45,
+   "tier": "cultura"
+  },
+  {
+   "title": "On the Waterfront",
+   "year": 1954,
+   "dir": "Elia Kazan",
+   "genre": "Dramma",
+   "desc": "Marlon Brando nei docks di New York. Un uomo che sceglie tra omertà e coscienza.",
+   "seen": false,
+   "priority": 22,
+   "tier": "consigliato"
+  },
+  {
+   "title": "A Streetcar Named Desire",
+   "year": 1951,
+   "dir": "Elia Kazan",
+   "genre": "Dramma",
+   "desc": "Brando e Vivien Leigh — tensione erotica e psicologica esplosiva. Teatro portato al cinema.",
+   "seen": false,
+   "priority": 27,
+   "tier": "consigliato"
+  },
+  {
+   "title": "La Règle du jeu",
+   "year": 1939,
+   "dir": "Jean Renoir",
+   "genre": "Commedia",
+   "desc": "Una casa di campagna borghese, una caccia, tutti mentono a tutti. Renoir — grande cinema.",
+   "seen": false,
+   "priority": 47,
+   "tier": "cultura"
+  },
+  {
+   "title": "400 Colpi",
+   "year": 1959,
+   "dir": "François Truffaut",
+   "genre": "Dramma",
+   "desc": "Un ragazzo incompreso fugge dalla famiglia e dalla scuola. La Nouvelle Vague comincia qui.",
+   "seen": false,
+   "priority": 39,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Fino all'ultimo respiro",
+   "year": 1960,
+   "dir": "Jean-Luc Godard",
+   "genre": "Thriller",
+   "desc": "Godard con la macchina a mano per le strade di Parigi. La Nouvelle Vague al suo manifesto.",
+   "seen": false,
+   "priority": 50,
+   "tier": "cultura"
+  },
+  {
+   "title": "Il Disprezzo",
+   "year": 1963,
+   "dir": "Jean-Luc Godard",
+   "genre": "Dramma",
+   "desc": "Brigitte Bardot, Jack Palance, Fritz Lang — il cinema che parla di sé stesso. Sontuoso.",
+   "seen": false,
+   "priority": 51,
+   "tier": "cultura"
+  },
+  {
+   "title": "Roma Città Aperta",
+   "year": 1945,
+   "dir": "Roberto Rossellini",
+   "genre": "Guerra",
+   "desc": "Girato durante l'occupazione nazista di Roma. Il neorealismo italiano nasce qui.",
+   "seen": false,
+   "priority": 42,
+   "tier": "cultura"
+  },
+  {
+   "title": "Paisà",
+   "year": 1946,
+   "dir": "Roberto Rossellini",
+   "genre": "Guerra",
+   "desc": "Sei episodi dell'Italia liberata. Rossellini testimone del suo tempo — potente e crudo.",
+   "seen": false,
+   "priority": 46,
+   "tier": "cultura"
+  },
+  {
+   "title": "La Vita è Bella",
+   "year": 1997,
+   "dir": "Roberto Benigni",
+   "genre": "Dramma",
+   "desc": "Un padre usa la fantasia per proteggere il figlio nel campo di concentramento. Oscar — tre statuette.",
+   "seen": true
+  },
+  {
+   "title": "Il Posto",
+   "year": 1961,
+   "dir": "Ermanno Olmi",
+   "genre": "Dramma",
+   "desc": "Un ragazzo cerca lavoro a Milano. Neorealismo italiano sobrio e commovente.",
+   "seen": false,
+   "priority": 43,
+   "tier": "cultura"
+  },
+  {
+   "title": "L'Avventura",
+   "year": 1960,
+   "dir": "Michelangelo Antonioni",
+   "genre": "Dramma",
+   "desc": "Una donna scompare su un'isola e nessuno la cerca davvero. Antonioni inventa il cinema moderno.",
+   "seen": false,
+   "priority": 32,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Blow-Up",
+   "year": 1966,
+   "dir": "Michelangelo Antonioni",
+   "genre": "Thriller",
+   "desc": "Un fotografo crede di aver immortalato un omicidio. La realtà si dissolve nell'immagine.",
+   "seen": false,
+   "priority": 33,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Rocco e i suoi fratelli",
+   "year": 1960,
+   "dir": "Luchino Visconti",
+   "genre": "Dramma",
+   "desc": "Immigrazione dal Sud al Nord. Una famiglia meridionale a Milano — epopea popolare italiana.",
+   "seen": false,
+   "priority": 15,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Il Gattopardo",
+   "year": 1963,
+   "dir": "Luchino Visconti",
+   "genre": "Dramma",
+   "desc": "La Sicilia risorgimentale attraverso gli occhi di un principe. Burt Lancaster magnifico.",
+   "seen": false,
+   "priority": 34,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Amarcord",
+   "year": 1973,
+   "dir": "Federico Fellini",
+   "genre": "Dramma",
+   "desc": "Rimini anni '30, il fascismo, l'infanzia. Fellini ricorda con nostalgia e ironia pungente.",
+   "seen": false,
+   "priority": 38,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Il Conformista",
+   "year": 1970,
+   "dir": "Bernardo Bertolucci",
+   "genre": "Dramma",
+   "desc": "Un uomo diventa fascista per sembrare normale. Vittorio Storaro firma una fotografia indimenticabile.",
+   "seen": false,
+   "priority": 1,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Paris, Texas",
+   "year": 1984,
+   "dir": "Wim Wenders",
+   "genre": "Dramma",
+   "desc": "Un uomo torna dal deserto e cerca di ricostruire la sua vita. Ry Cooder, malinconia americana.",
+   "seen": false,
+   "priority": 30,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Wings of Desire",
+   "year": 1987,
+   "dir": "Wim Wenders",
+   "genre": "Dramma",
+   "desc": "Gli angeli vegliano su Berlino est. Poesia visiva — uno dei film più belli degli anni '80.",
+   "seen": false,
+   "priority": 40,
+   "tier": "consigliato"
+  },
+  {
+   "title": "Quel pomeriggio di un giorno da cani",
+   "year": 1975,
+   "dir": "Sidney Lumet",
+   "genre": "Dramma",
+   "desc": "Al Pacino rapina una banca a Brooklyn e tutto va storto. Storia vera, comico e straziante insieme.",
+   "seen": true
+  },
+  {
+   "title": "Serpico",
+   "year": 1973,
+   "dir": "Sidney Lumet",
+   "genre": "Dramma",
+   "desc": "Un poliziotto onesto contro la corruzione del suo stesso dipartimento. Pacino giovane e magnetico.",
+   "seen": true
+  },
+  {
+   "title": "Il petroliere",
+   "year": 2007,
+   "dir": "Paul Thomas Anderson",
+   "genre": "Dramma",
+   "desc": "Avidità, fede e potere nell'America del petrolio. Daniel Day-Lewis mostruoso.",
+   "seen": true
+  },
+  {
+   "title": "La conversazione",
+   "year": 1974,
+   "dir": "Francis Ford Coppola",
+   "genre": "Thriller",
+   "desc": "Un esperto di intercettazioni sente qualcosa che non doveva. Paranoia, colpa e solitudine anni '70.",
+   "seen": false,
+   "priority": 2,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Qualcuno volò sul nido del cuculo",
+   "year": 1975,
+   "dir": "Miloš Forman",
+   "genre": "Dramma",
+   "desc": "Un uomo libero dentro un ospedale psichiatrico. Potere, istituzioni e follia: Jack Nicholson immenso.",
+   "seen": false,
+   "priority": 3,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Indagine su un cittadino al di sopra di ogni sospetto",
+   "year": 1970,
+   "dir": "Elio Petri",
+   "genre": "Thriller",
+   "desc": "Un commissario uccide l'amante e semina indizi contro sé stesso. Psicologia del potere all'italiana.",
+   "seen": false,
+   "priority": 5,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Rashomon",
+   "year": 1950,
+   "dir": "Akira Kurosawa",
+   "genre": "Dramma",
+   "desc": "Un delitto raccontato da quattro testimoni, quattro verità diverse. La soggettività messa in scena.",
+   "seen": false,
+   "priority": 7,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Viaggio a Tokyo",
+   "year": 1953,
+   "dir": "Yasujirō Ozu",
+   "genre": "Dramma",
+   "desc": "Due anziani genitori in visita ai figli troppo occupati. Semplicissimo e devastante.",
+   "seen": false,
+   "priority": 13,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Vivere",
+   "year": 1952,
+   "dir": "Akira Kurosawa",
+   "genre": "Dramma",
+   "desc": "Un burocrate scopre di dover morire e cerca un senso alla propria vita. Kurosawa esistenziale.",
+   "seen": false,
+   "priority": 18,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Harakiri",
+   "year": 1962,
+   "dir": "Masaki Kobayashi",
+   "genre": "Dramma",
+   "desc": "Un samurai chiede di morire nel cortile di un clan. Critica feroce dell'onore e dell'ipocrisia.",
+   "seen": false,
+   "priority": 16,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "I sette samurai",
+   "year": 1954,
+   "dir": "Akira Kurosawa",
+   "genre": "Avventura",
+   "desc": "Un villaggio assolda sette samurai contro i banditi. Il modello di tutto il cinema d'azione.",
+   "seen": false,
+   "priority": 28,
+   "tier": "consigliato"
+  },
+  {
+   "title": "The Master",
+   "year": 2012,
+   "dir": "Paul Thomas Anderson",
+   "genre": "Dramma",
+   "desc": "Un reduce instabile e il carismatico capo di una setta. Dipendenza, manipolazione, bisogno di un padre.",
+   "seen": false,
+   "priority": 14,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Stalker",
+   "year": 1979,
+   "dir": "Andrej Tarkovskij",
+   "genre": "Fantascienza",
+   "desc": "Tre uomini cercano la Stanza che esaudisce i desideri. Filosofia allo stato puro, lentissimo e ipnotico.",
+   "seen": false,
+   "priority": 19,
+   "tier": "imperdibile"
+  },
+  {
+   "title": "Scene da un matrimonio",
+   "year": 1974,
+   "dir": "Ingmar Bergman",
+   "genre": "Dramma",
+   "desc": "Dieci anni di una coppia che si sfalda. Bergman senza enigmi: solo psicologia e dialoghi.",
+   "seen": false,
+   "priority": 20,
+   "tier": "imperdibile"
+  }
+ ]
+}
