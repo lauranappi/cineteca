@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-17T20:12:59.401Z",
+ "updatedAt": "2026-12-18T10:21:49.782Z",
  "films": [
   {
    "title": "Il Padrino",
@@ -105,7 +105,7 @@
    "genre": "Dramma",
    "desc": "Hollywood e la decadenza di una diva. Narrato da un cadavere — cinema nero assoluto.",
    "seen": false,
-   "priority": 34,
+   "priority": 33,
    "tier": "consigliato"
   },
   {
@@ -123,7 +123,7 @@
    "genre": "Avventura",
    "desc": "Epopea monumentale nel deserto. Fotografia e regia tra le più grandi nella storia del cinema.",
    "seen": false,
-   "priority": 47,
+   "priority": 46,
    "tier": "cultura"
   },
   {
@@ -205,7 +205,7 @@
    "genre": "Western",
    "desc": "Il western definitivo di Leone, con una delle aperture più lente e ipnotiche della storia.",
    "seen": false,
-   "priority": 46,
+   "priority": 45,
    "tier": "cultura"
   },
   {
@@ -215,7 +215,7 @@
    "genre": "Western",
    "desc": "Ennio Morricone + Clint Eastwood + Leone = l'apice assoluto del western all'italiana.",
    "seen": false,
-   "priority": 38,
+   "priority": 37,
    "tier": "consigliato"
   },
   {
@@ -225,7 +225,7 @@
    "genre": "Fantascienza",
    "desc": "Muto e in bianco e nero, ancora visivamente sconvolgente. La fantascienza nasce qui.",
    "seen": false,
-   "priority": 62,
+   "priority": 61,
    "tier": "cultura"
   },
   {
@@ -261,7 +261,7 @@
    "genre": "Dramma",
    "desc": "Roma, il jet set, il vuoto esistenziale. Marcello Mastroianni iconico. Fellini al suo massimo.",
    "seen": false,
-   "priority": 49,
+   "priority": 48,
    "tier": "cultura"
   },
   {
@@ -288,7 +288,7 @@
    "genre": "Dramma",
    "desc": "Neorealismo italiano puro. Un padre e un figlio per le strade di Roma. Straziante.",
    "seen": false,
-   "priority": 30,
+   "priority": 29,
    "tier": "consigliato"
   },
   {
@@ -298,7 +298,7 @@
    "genre": "Dramma",
    "desc": "Sopravvivenza durante l'Olocausto. Adrien Brody in una delle migliori performance della storia.",
    "seen": false,
-   "priority": 28,
+   "priority": 27,
    "tier": "consigliato"
   },
   {
@@ -308,7 +308,7 @@
    "genre": "Thriller",
    "desc": "Hollywood come labirinto onirico. Lynch al suo più affascinante e indecifrabile.",
    "seen": false,
-   "priority": 22,
+   "priority": 21,
    "tier": "consigliato"
   },
   {
@@ -327,7 +327,7 @@
    "genre": "Dramma",
    "desc": "Cinema muto al suo apice poetico. Una storia d'amore e redenzione visivamente perfetta.",
    "seen": false,
-   "priority": 61,
+   "priority": 60,
    "tier": "cultura"
   },
   {
@@ -337,7 +337,7 @@
    "genre": "Commedia",
    "desc": "Chaplin prende in giro Hitler con un coraggio straordinario. Il monologo finale è eterno.",
    "seen": false,
-   "priority": 43,
+   "priority": 42,
    "tier": "consigliato"
   },
   {
@@ -347,7 +347,7 @@
    "genre": "Commedia",
    "desc": "L'operaio contro la macchina industriale. Chaplin inventa la critica sociale nel cinema comico.",
    "seen": false,
-   "priority": 44,
+   "priority": 43,
    "tier": "consigliato"
   },
   {
@@ -357,7 +357,7 @@
    "genre": "Musical",
    "desc": "Il musical più amato di sempre. Gene Kelly sotto la pioggia è un'immagine senza tempo.",
    "seen": false,
-   "priority": 60,
+   "priority": 59,
    "tier": "cultura"
   },
   {
@@ -367,7 +367,7 @@
    "genre": "Dramma",
    "desc": "Salieri invidiato da Mozart o da Dio? Un film sulla mediocrità di fronte al genio. Straordinario.",
    "seen": false,
-   "priority": 10,
+   "priority": 9,
    "tier": "imperdibile"
   },
   {
@@ -393,7 +393,7 @@
    "genre": "Commedia",
    "desc": "New York in bianco e nero, Gershwin in sottofondo. Una lettera d'amore alla città.",
    "seen": false,
-   "priority": 40,
+   "priority": 39,
    "tier": "consigliato"
   },
   {
@@ -411,7 +411,7 @@
    "genre": "Dramma",
    "desc": "Un cavaliere gioca a scacchi con la Morte. Bergman affronta la fede e il senso della vita.",
    "seen": false,
-   "priority": 37,
+   "priority": 36,
    "tier": "consigliato"
   },
   {
@@ -421,7 +421,7 @@
    "genre": "Dramma",
    "desc": "Un vecchio professore fa un viaggio in auto e ripercorre la sua vita. Malinconico e bellissimo.",
    "seen": false,
-   "priority": 21,
+   "priority": 20,
    "tier": "consigliato"
   },
   {
@@ -441,7 +441,7 @@
    "genre": "Dramma",
    "desc": "Una giovane attrice si insinua nella vita di una diva. Dialoghi taglienti come rasoi.",
    "seen": false,
-   "priority": 31,
+   "priority": 30,
    "tier": "consigliato"
   },
   {
@@ -451,7 +451,7 @@
    "genre": "Commedia",
    "desc": "Un impiegato presta il suo appartamento ai capi per i loro incontri. Wilder perfetto.",
    "seen": false,
-   "priority": 32,
+   "priority": 31,
    "tier": "consigliato"
   },
   {
@@ -470,7 +470,7 @@
    "genre": "Thriller",
    "desc": "Uno dei thriller più intelligenti mai scritti — finale che non ti aspetti mai.",
    "seen": false,
-   "priority": 41,
+   "priority": 40,
    "tier": "consigliato"
   },
   {
@@ -480,7 +480,7 @@
    "genre": "Dramma",
    "desc": "Marlon Brando nei docks di New York. Un uomo che sceglie tra omertà e coscienza.",
    "seen": false,
-   "priority": 27,
+   "priority": 26,
    "tier": "consigliato"
   },
   {
@@ -490,7 +490,7 @@
    "genre": "Dramma",
    "desc": "Brando e Vivien Leigh — tensione erotica e psicologica esplosiva. Teatro portato al cinema.",
    "seen": false,
-   "priority": 33,
+   "priority": 32,
    "tier": "consigliato"
   },
   {
@@ -500,7 +500,7 @@
    "genre": "Commedia",
    "desc": "Una casa di campagna borghese, una caccia, tutti mentono a tutti. Renoir — grande cinema.",
    "seen": false,
-   "priority": 57,
+   "priority": 56,
    "tier": "cultura"
   },
   {
@@ -510,7 +510,7 @@
    "genre": "Dramma",
    "desc": "Un ragazzo incompreso fugge dalla famiglia e dalla scuola. La Nouvelle Vague comincia qui.",
    "seen": false,
-   "priority": 42,
+   "priority": 41,
    "tier": "consigliato"
   },
   {
@@ -520,7 +520,7 @@
    "genre": "Thriller",
    "desc": "Godard con la macchina a mano per le strade di Parigi. La Nouvelle Vague al suo manifesto.",
    "seen": false,
-   "priority": 58,
+   "priority": 57,
    "tier": "cultura"
   },
   {
@@ -530,7 +530,7 @@
    "genre": "Dramma",
    "desc": "Brigitte Bardot, Jack Palance, Fritz Lang — il cinema che parla di sé stesso. Sontuoso.",
    "seen": false,
-   "priority": 59,
+   "priority": 58,
    "tier": "cultura"
   },
   {
@@ -540,7 +540,7 @@
    "genre": "Guerra",
    "desc": "Girato durante l'occupazione nazista di Roma. Il neorealismo italiano nasce qui.",
    "seen": false,
-   "priority": 39,
+   "priority": 38,
    "tier": "consigliato"
   },
   {
@@ -550,7 +550,7 @@
    "genre": "Guerra",
    "desc": "Sei episodi dell'Italia liberata. Rossellini testimone del suo tempo — potente e crudo.",
    "seen": false,
-   "priority": 55,
+   "priority": 54,
    "tier": "cultura"
   },
   {
@@ -568,7 +568,7 @@
    "genre": "Dramma",
    "desc": "Un ragazzo cerca lavoro a Milano. Neorealismo italiano sobrio e commovente.",
    "seen": false,
-   "priority": 56,
+   "priority": 55,
    "tier": "cultura"
   },
   {
@@ -578,7 +578,7 @@
    "genre": "Dramma",
    "desc": "Una donna scompare su un'isola e nessuno la cerca davvero. Antonioni inventa il cinema moderno.",
    "seen": false,
-   "priority": 52,
+   "priority": 51,
    "tier": "cultura"
   },
   {
@@ -588,7 +588,7 @@
    "genre": "Thriller",
    "desc": "Un fotografo crede di aver immortalato un omicidio. La realtà si dissolve nell'immagine.",
    "seen": false,
-   "priority": 53,
+   "priority": 52,
    "tier": "cultura"
   },
   {
@@ -598,7 +598,7 @@
    "genre": "Dramma",
    "desc": "Immigrazione dal Sud al Nord. Una famiglia meridionale a Milano — epopea popolare italiana.",
    "seen": false,
-   "priority": 35,
+   "priority": 34,
    "tier": "consigliato"
   },
   {
@@ -608,7 +608,7 @@
    "genre": "Dramma",
    "desc": "La Sicilia risorgimentale attraverso gli occhi di un principe. Burt Lancaster magnifico.",
    "seen": false,
-   "priority": 48,
+   "priority": 47,
    "tier": "cultura"
   },
   {
@@ -618,7 +618,7 @@
    "genre": "Dramma",
    "desc": "Rimini anni '30, il fascismo, l'infanzia. Fellini ricorda con nostalgia e ironia pungente.",
    "seen": false,
-   "priority": 50,
+   "priority": 49,
    "tier": "cultura"
   },
   {
@@ -637,7 +637,7 @@
    "genre": "Dramma",
    "desc": "Un uomo torna dal deserto e cerca di ricostruire la sua vita. Ry Cooder, malinconia americana.",
    "seen": false,
-   "priority": 45,
+   "priority": 44,
    "tier": "cultura"
   },
   {
@@ -647,7 +647,7 @@
    "genre": "Dramma",
    "desc": "Gli angeli vegliano su Berlino est. Poesia visiva — uno dei film più belli degli anni '80.",
    "seen": false,
-   "priority": 51,
+   "priority": 50,
    "tier": "cultura"
   },
   {
@@ -681,7 +681,7 @@
    "genre": "Thriller",
    "desc": "Un esperto di intercettazioni sente qualcosa che non doveva. Paranoia, colpa e solitudine anni '70.",
    "seen": false,
-   "priority": 29,
+   "priority": 28,
    "tier": "consigliato"
   },
   {
@@ -700,7 +700,7 @@
    "genre": "Thriller",
    "desc": "Un commissario uccide l'amante e semina indizi contro sé stesso. Psicologia del potere all'italiana.",
    "seen": false,
-   "priority": 19,
+   "priority": 18,
    "tier": "consigliato"
   },
   {
@@ -710,7 +710,7 @@
    "genre": "Dramma",
    "desc": "Un reduce instabile e il carismatico capo di una setta. Dipendenza, manipolazione, bisogno di un padre.",
    "seen": false,
-   "priority": 36,
+   "priority": 35,
    "tier": "consigliato"
   },
   {
@@ -720,7 +720,7 @@
    "genre": "Fantascienza",
    "desc": "Tre uomini cercano la Stanza che esaudisce i desideri. Filosofia allo stato puro, lentissimo e ipnotico.",
    "seen": false,
-   "priority": 54,
+   "priority": 53,
    "tier": "cultura"
   },
   {
@@ -730,7 +730,7 @@
    "genre": "Dramma",
    "desc": "Dieci anni di una coppia che si sfalda. Bergman senza enigmi: solo psicologia e dialoghi.",
    "seen": false,
-   "priority": 26,
+   "priority": 25,
    "tier": "consigliato"
   },
   {
@@ -768,7 +768,7 @@
    "genre": "Thriller",
    "desc": "Al Pacino poliziotto contro De Niro rapinatore. Due uomini identici sui lati opposti della legge.",
    "seen": false,
-   "priority": 9,
+   "priority": 8,
    "tier": "imperdibile"
   },
   {
@@ -797,7 +797,7 @@
    "genre": "Thriller",
    "desc": "Un uomo senza empatia scopre il giornalismo di cronaca nera notturno. Un sociopatico e i media che lo premiano.",
    "seen": false,
-   "priority": 15,
+   "priority": 14,
    "tier": "consigliato"
   },
   {
@@ -807,7 +807,7 @@
    "genre": "Fantascienza",
    "desc": "Un programmatore deve capire se un'AI è cosciente. Filosofia della mente in forma di thriller da camera.",
    "seen": false,
-   "priority": 16,
+   "priority": 15,
    "tier": "consigliato"
   },
   {
@@ -817,7 +817,7 @@
    "genre": "Dramma",
    "desc": "Un uomo muore cadendo dalla finestra, la moglie è a processo. Un matrimonio vivisezionato in aula.",
    "seen": false,
-   "priority": 17,
+   "priority": 16,
    "tier": "consigliato"
   },
   {
@@ -827,7 +827,7 @@
    "genre": "Thriller",
    "desc": "Due bambine spariscono e un padre si fa giustizia da sé. Teso, cupo, moralmente scomodo.",
    "seen": false,
-   "priority": 18,
+   "priority": 17,
    "tier": "consigliato"
   },
   {
@@ -837,7 +837,7 @@
    "genre": "Dramma",
    "desc": "Una coppia iraniana si separa e un incidente coinvolge tutti. Nessuno ha del tutto torto, nessuno del tutto ragione.",
    "seen": false,
-   "priority": 20,
+   "priority": 19,
    "tier": "consigliato"
   },
   {
@@ -847,7 +847,7 @@
    "genre": "Fantascienza",
    "desc": "Un uomo solo si innamora del suo sistema operativo. Solitudine, intimità e AI, con grande delicatezza.",
    "seen": false,
-   "priority": 23,
+   "priority": 22,
    "tier": "consigliato"
   },
   {
@@ -857,7 +857,7 @@
    "genre": "Dramma",
    "desc": "Un uomo fragile e ignorato diventa il Joker. Malattia mentale, abbandono sociale e rabbia.",
    "seen": false,
-   "priority": 24,
+   "priority": 23,
    "tier": "consigliato"
   },
   {
@@ -867,7 +867,7 @@
    "genre": "Dramma",
    "desc": "Un mite toelettatore di cani succube del bullo del quartiere. Sottomissione e vendetta in una periferia sospesa.",
    "seen": false,
-   "priority": 25,
+   "priority": 24,
    "tier": "consigliato"
   },
   {
@@ -931,8 +931,7 @@
    "dir": "Sergio Leone",
    "genre": "Dramma",
    "desc": "Cinquant'anni di amicizia e tradimento tra gangster ebrei a New York. Epico e malinconico.",
-   "seen": false,
-   "priority": 6,
+   "seen": true,
    "tier": "imperdibile"
   },
   {
@@ -960,7 +959,7 @@
    "genre": "Dramma",
    "desc": "Un padre di famiglia in crisi manda all'aria la sua vita perfetta. Satira sulla facciata borghese.",
    "seen": false,
-   "priority": 7,
+   "priority": 6,
    "tier": "imperdibile"
   },
   {
@@ -970,7 +969,7 @@
    "genre": "Guerra",
    "desc": "Reclute disumanizzate in addestramento, poi il Vietnam. Kubrick sulla fabbrica della violenza.",
    "seen": false,
-   "priority": 8,
+   "priority": 7,
    "tier": "imperdibile"
   },
   {
@@ -980,7 +979,7 @@
    "genre": "Commedia",
    "desc": "Uno sfaticato scambiato per un milionario finisce in un intrigo assurdo. Cult assoluto.",
    "seen": false,
-   "priority": 11,
+   "priority": 10,
    "tier": "imperdibile"
   },
   {
@@ -990,7 +989,7 @@
    "genre": "Thriller",
    "desc": "Un venditore d'auto organizza il rapimento della moglie e tutto precipita. Nero e ironico.",
    "seen": false,
-   "priority": 12,
+   "priority": 11,
    "tier": "imperdibile"
   },
   {
@@ -1009,7 +1008,7 @@
    "genre": "Dramma",
    "desc": "Un gruppo di amici a Edimburgo tra eroina e vita senza scopo. Energico e feroce.",
    "seen": false,
-   "priority": 13,
+   "priority": 12,
    "tier": "imperdibile"
   },
   {
@@ -1019,7 +1018,7 @@
    "genre": "Dramma",
    "desc": "Un ex neonazista esce di prigione e cerca di salvare il fratello. Duro e potente.",
    "seen": false,
-   "priority": 14,
+   "priority": 13,
    "tier": "imperdibile"
   },
   {
