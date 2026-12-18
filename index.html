@@ -142,7 +142,7 @@ button{cursor:pointer;background:none;border:0}
   .row-title{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@supports (padding:env(safe-area-inset-top)){.wrap{padding-top:env(safe-area-inset-top)!important;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.toolbar{top:0;padding-top:max(12px,env(safe-area-inset-top));margin-top:calc(-1 * env(safe-area-inset-top))}.toast{bottom:calc(24px + env(safe-area-inset-bottom))}}
+@supports (padding:env(safe-area-inset-top)){.wrap{padding-top:env(safe-area-inset-top)!important;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.toolbar{top:env(safe-area-inset-top)}body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--velvet);z-index:15}.toast{bottom:calc(24px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
