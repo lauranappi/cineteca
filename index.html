@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1D1416">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cineteca">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>La mia Cineteca</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap');
@@ -135,6 +142,7 @@ button{cursor:pointer;background:none;border:0}
   .row-title{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@supports (padding:env(safe-area-inset-top)){.wrap{padding-top:env(safe-area-inset-top)!important;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.toolbar{top:0;padding-top:max(12px,env(safe-area-inset-top));margin-top:calc(-1 * env(safe-area-inset-top))}.toast{bottom:calc(24px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
